@@ -1,33 +1,29 @@
-SB 360 VERSION 2.0 – FREE STARTER
+SB 360 — TEAM & TASK MANAGER (BROWSER VERSION)
 
-FILES:
-- index.html: Main application
-- manifest.webmanifest: Installable web app settings
-- sw.js: Offline cache
-- icons/: App icons
+LIVE APP
+https://sb360-office.github.io/sb360/
 
-GITHUB UPDATE (MOBILE):
-1. ZIP ko extract karein.
-2. Repository ke Code tab par jayein.
-3. Add file > Upload files chunein.
-4. Is folder ke andar ki files/folders upload karein. ZIP ko direct upload na karein.
-5. Existing index.html, manifest.webmanifest aur sw.js ko replace/overwrite karein. icons folder ke dono PNG upload karein.
-6. Commit changes karein.
-7. 2-5 minute baad https://YOUR-USERNAME.github.io/sb360/ kholen.
-8. Chrome me Install app ya Add to Home screen chunein. Agar Install disabled ho to pehle Create shortcut use kar sakte hain; PWA install eligibility ke liye files root par aur HTTPS par honi chahiye.
+FEATURES
+- Team Dashboard: team size, tasks, completion, overdue, due today.
+- Team Members: add, edit and remove Managers and Employees.
+- Task Management: individual or group assignment, start date, deadline, priority, status and progress.
+- Daily Work: due today, overdue, pending and in-progress task lists.
+- Performance: member-wise workload and completion summaries.
+- Progress history and comments.
+- Backup and Restore: export all local records to JSON and restore them later.
+- Installable PWA support for compatible browsers and mobile devices.
+- Responsive saffron-themed interface.
 
-FEATURES:
-- Dashboard
-- Loan and EMI register (estimated outstanding only)
-- Personal income and expense register
-- Task list with assignee, due date, priority and status
-- JSON backup and restore
-- Responsive mobile/computer interface
-- PWA manifest and offline cache
+IMPORTANT DATA LIMITATIONS
+- This browser build stores records in localStorage on the current browser/device only.
+- It does not yet include user login, cloud database, invitations, server-side access control or multi-device synchronization.
+- A member added in Team Members is a local team record, not a registered login account.
+- Each device/browser has its own separate data until Supabase cloud integration is implemented.
+- Export backups regularly. Clearing browser/site data can erase locally stored records.
+- Do not store passwords, bank credentials, identity numbers or highly confidential information.
 
-IMPORTANT LIMITATIONS:
-- This is a free, single-device/browser prototype. It has NO user login, NO cloud database, NO multi-user sync and NO secure server-side access control.
-- Data is stored in browser localStorage. Clearing browser data may erase records. Export JSON backups regularly.
-- Do not store passwords, full bank account numbers, identity numbers or highly confidential records.
-- Loan outstanding is an approximate estimate and not a bank payoff/foreclosure quote. Verify with lender statements.
-- This version does not automatically make payments or send reminders.
+INSTALL
+1. Open the live app in Chrome.
+2. Open the browser menu (⋮).
+3. Choose Install app or Add to Home screen when offered.
+4. The service worker caches the app shell for basic offline opening after the first successful online visit. Cloud sync is not included in this build.
