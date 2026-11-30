@@ -25,7 +25,7 @@
   <h1 style="margin-top:24px">Welcome back</h1>
   <div class="muted">अपने Team Workspace में Login करें।</div>
   <form id="loginForm">
-   <div class="field"><label>Email Address</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="name@example.com"></div>
+   <div class="field"><label>Login ID / Email</label><input id="loginEmail" type="text" autocomplete="username" required placeholder="BRAJESH123 or admin email"></div>
    <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></div>
    <button id="loginBtn" class="btn" style="width:100%;margin-top:8px" type="submit">Login</button>
   </form>
@@ -43,7 +43,7 @@
 <div class="grid2"><div class="panel"><h3>Team Completion</h3><div id="teamBars" class="empty">Add team members and assign tasks to see performance.</div></div><div class="panel"><h3>Attention Required</h3><div id="attention" class="empty">No pending alerts.</div></div></div></section>
 <section id="page-today" class="hidden"><div class="head"><div><h1>Daily Work Dashboard</h1><div class="muted">Today's work, pending work and deadlines.</div></div><button class="btn" onclick="taskForm()">＋ Assign Task</button></div><div id="dailyLists"></div></section>
 <section id="page-tasks" class="hidden"><div class="head"><div><h1>All Tasks</h1><div class="muted">Individual and group assignments.</div></div><button class="btn" onclick="taskForm()">＋ Assign Task</button></div><div class="panel"><div class="toolbar"><input id="search" placeholder="Search task or member" oninput="renderTasks()"><select id="filterStatus" onchange="renderTasks()"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>On Hold</option><option>Completed</option></select><select id="filterMember" onchange="renderTasks()"><option value="">All members</option></select></div><div class="tablewrap"><table><thead><tr><th>Task</th><th>Assigned To</th><th>Deadline</th><th>Priority</th><th>Progress</th><th>Status</th><th>Actions</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
-<section id="page-team" class="hidden"><div class="head"><div><h1>Team Members</h1><div class="muted">Manage your single team.</div></div><button class="btn" onclick="memberForm()">＋ Add Member</button></div><div class="notice">This build stores data only in this browser. Login, invitations and secure multi-device team sharing will be connected through Supabase in the next integration phase.</div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Name</th><th>Role</th><th>Assigned</th><th>Completed</th><th>Pending</th><th>Actions</th></tr></thead><tbody id="memberRows"></tbody></table></div></div></section>
+<section id="page-team" class="hidden"><div class="head"><div><h1>Team Members</h1><div class="muted">Manage your single team.</div></div><div class="actions"><button id="addEmployeeAccountBtn" class="btn" onclick="employeeAccountForm()">＋ Create Employee Login</button><button class="btn alt" onclick="memberForm()">＋ Add Local Member</button></div></div><div class="notice">Employee login accounts are created securely through Supabase. Existing local task/member records remain stored in this browser until cloud task sync is added.</div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Name</th><th>Role</th><th>Assigned</th><th>Completed</th><th>Pending</th><th>Actions</th></tr></thead><tbody id="memberRows"></tbody></table></div></div></section>
 <section id="page-reports" class="hidden"><div class="head"><div><h1>Performance & Reports</h1><div class="muted">Member-wise completion and workload.</div></div></div><div class="panel"><h3>Employee Performance</h3><div id="reportBars" class="empty">Add members and tasks to generate reports.</div></div><div class="panel"><h3>Task Status Summary</h3><div id="statusSummary"></div></div></section>
 </main></div><div class="foot">SB 360 • Team & Task Manager • Local preview build</div><div id="modalHost"></div>
 <script>
@@ -63,6 +63,31 @@ function importBackup(event){const file=event.target.files?.[0];if(!file)return;
 let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn')?.classList.remove('hidden')});async function installApp(){if(!installPrompt){alert('Chrome menu (⋮) खोलें और Add to Home screen या Install app चुनें।');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn')?.classList.add('hidden')}
 function modal(title,body){$('modalHost').innerHTML='<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>'+title+'</h2><button class="close" onclick="closeModal()">×</button></div>'+body+'</div></div>'}function closeModal(){$('modalHost').innerHTML=''}
 function memberForm(key){let m=db.members.find(x=>x.id===key)||{};modal(key?'Edit Team Member':'Add Team Member','<form id="memberForm"><div class="field"><label>Full Name</label><input name="name" required value="'+esc(m.name||'')+'"></div><div class="field"><label>Email / Contact (optional)</label><input name="email" value="'+esc(m.email||'')+'"></div><div class="field"><label>Role</label><select name="role">'+['Manager','Employee'].map(x=>'<option '+(m.role===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div></form><div class="actions" style="justify-content:flex-end"><button class="btn" onclick="saveMember(\''+(key||'')+'\')">Save Member</button></div>')}
+function employeeAccountForm(){
+ if(window.sb360User?.role!=='admin'){alert('Only Admin can create employee login accounts.');return}
+ modal('Create Employee Login','<form id="employeeAccountForm"><div class="field"><label>Employee Full Name</label><input name="full_name" required maxlength="100" placeholder="Employee name"></div><div class="field"><label>Login ID</label><input name="username" required minlength="4" maxlength="30" pattern="[A-Za-z0-9]+" placeholder="e.g. RITIK123"><div class="hint">Only letters and numbers; this will be the employee login ID.</div></div><div class="field"><label>Temporary Password</label><input name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password"><div class="hint">At least 8 characters. Give it privately to the employee.</div></div><div class="notice">A Supabase login account will be created. Do not reuse a shared permanent password.</div></form><div id="employeeAccountMessage" aria-live="polite"></div><div class="actions" style="justify-content:flex-end"><button type="button" class="btn gray" onclick="closeModal()">Cancel</button><button id="createEmployeeBtn" type="button" class="btn" onclick="createEmployeeAccount()">Create Account</button></div>');
+}
+async function createEmployeeAccount(){
+ const form=$('employeeAccountForm');if(!form.reportValidity())return;
+ if(window.sb360User?.role!=='admin'){alert('Admin permission required.');return}
+ const fd=new FormData(form),payload={full_name:String(fd.get('full_name')).trim(),username:String(fd.get('username')).trim(),password:String(fd.get('password'))};
+ const btn=$('createEmployeeBtn'),msg=$('employeeAccountMessage');btn.disabled=true;btn.textContent='Creating…';msg.innerHTML='';
+ try{
+  const {data,error}=await sb360Client.functions.invoke('create-employee',{body:payload});
+  if(error)throw new Error(error.message||'Function request failed');
+  if(!data?.success)throw new Error(data?.error||'Employee account could not be created');
+  const employee=data.employee;
+  const exists=db.members.some(m=>(m.loginId||'').toLowerCase()===employee.username.toLowerCase());
+  if(!exists){db.members.push({id:'cloud-'+employee.id,name:employee.full_name,role:'Employee',email:'',loginId:employee.username});save()}
+  msg.innerHTML='<div class="notice" style="background:#e7f7ef;color:#126b49">Account created successfully.<br><b>Name:</b> '+esc(employee.full_name)+'<br><b>Login ID:</b> '+esc(employee.username)+'<br><b>Temporary password:</b> Not shown again — record it securely now.</div>';
+  btn.textContent='Created';btn.disabled=true;
+  form.querySelectorAll('input').forEach(i=>i.value='');
+  renderTeam();
+ }catch(err){
+  msg.innerHTML='<div class="auth-error">'+esc(err.message||'Could not create employee')+'</div>';
+  btn.disabled=false;btn.textContent='Create Account';
+ }
+}
 function saveMember(key){let f=new FormData($('memberForm')),d=Object.fromEntries(f);if(!d.name.trim())return;d.id=key||uid();let i=db.members.findIndex(x=>x.id===d.id);if(i<0)db.members.push(d);else db.members[i]=d;closeModal();save()}
 function deleteMember(key){if(!confirm('Remove this member? Their assigned tasks will remain but show unassigned.'))return;db.members=db.members.filter(m=>m.id!==key);db.tasks.forEach(t=>t.memberIds=membersFor(t).filter(id=>id!==key));save()}
 function taskForm(key){let t=db.tasks.find(x=>x.id===key)||{};let selected=membersFor(t);let picker=db.members.length?'<div class="member-picker">'+db.members.map(m=>'<label class="member-option"><input type="checkbox" name="memberIds" value="'+m.id+'" '+(selected.includes(m.id)?'checked':'')+'><span><b>'+esc(m.name)+'</b><small>'+esc(m.role)+(m.email?' • '+esc(m.email):'')+'</small></span></label>').join('')+'</div>':'<div class="notice">अभी टीम में कोई सदस्य नहीं है। पहले Team Members में जाकर सदस्य जोड़ें। <button type="button" class="btn alt" onclick="closeModal();showPage(\'team\');memberForm()">＋ Add Member</button></div>';modal(key?'Edit Task':'Assign New Task','<form id="taskForm"><div class="field"><label>Task Title</label><input name="title" required value="'+esc(t.title||'')+'" placeholder="Enter task"></div><div class="field"><label>Description / Instructions</label><textarea name="description">'+esc(t.description||'')+'</textarea></div><div class="field"><label>Assign To — Your Team Members</label>'+picker+'<div class="hint">एक या एक से अधिक टीम सदस्यों के नाम के सामने टिक करें।</div></div><div class="formgrid"><div class="field"><label>Start Date</label><input type="date" name="start" value="'+(t.start||today())+'"></div><div class="field"><label>Deadline</label><input type="date" name="due" value="'+(t.due||'')+'"></div><div class="field"><label>Priority</label><select name="priority">'+['Low','Medium','High'].map(x=>'<option '+(t.priority===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="field"><label>Status</label><select name="status">'+['Pending','In Progress','On Hold','Completed'].map(x=>'<option '+(statusOf(t)===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="field"><label>Progress % (0–100)</label><input type="number" min="0" max="100" name="progress" value="'+(t.progress??0)+'"></div></div></form><div class="actions" style="justify-content:flex-end"><button type="button" class="btn gray" onclick="closeModal()">Cancel</button><button type="button" class="btn" onclick="saveTask(\''+(key||'')+'\')">Save Task</button></div>')}
@@ -95,7 +120,8 @@ async function startSB360Auth(){
  document.getElementById('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const btn=document.getElementById('loginBtn');btn.disabled=true;btn.textContent='Logging in…';authMessage('');
-  const email=document.getElementById('loginEmail').value.trim();
+  const loginId=document.getElementById('loginEmail').value.trim();
+  const email=loginId.includes('@')?loginId:loginId.toLowerCase()+'@users.sb360.invalid';
   const password=document.getElementById('loginPassword').value;
   const {data,error}=await sb360Client.auth.signInWithPassword({email,password});
   btn.disabled=false;btn.textContent='Login';
@@ -109,7 +135,7 @@ async function startSB360Auth(){
 }
 async function acceptSB360Session(session){
  lockApp(true);authMessage('आपका Account verify किया जा रहा है…');
- const {data:profile,error}=await sb360Client.from('profiles').select('id,full_name,email,role').eq('id',session.user.id).single();
+ const {data:profile,error}=await sb360Client.from('profiles').select('id,full_name,email,role,username,must_change_password').eq('id',session.user.id).single();
  if(error||!profile){
   await sb360Client.auth.signOut();
   authMessage('Profile नहीं मिला। Supabase Auth trigger और profiles table जाँचें। '+(error?.message||''),true);return;
@@ -122,6 +148,10 @@ async function acceptSB360Session(session){
   if(!badge){badge=document.createElement('div');badge.id='signedInBadge';header.prepend(badge)}
   badge.innerHTML='<div style="font-weight:700">'+esc(window.sb360User.full_name||window.sb360User.email)+'</div><div>'+esc(window.sb360User.role)+'</div><button class="btn alt" style="margin-top:5px" onclick="sb360Logout()">Logout</button>';
  }
+ const createBtn=document.getElementById('addEmployeeAccountBtn');
+ if(createBtn)createBtn.classList.toggle('hidden',window.sb360User.role!=='admin');
+ const loginField=document.getElementById('loginEmail');
+ if(loginField)loginField.placeholder='Login ID or admin email';
  lockApp(false);
 }
 async function sb360Logout(){
