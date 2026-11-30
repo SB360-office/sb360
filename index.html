@@ -9,8 +9,31 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.top{background:linear-gradient(115deg,#a94706,#d97706 65%,#e99524);color:white;padding:16px max(16px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;font-size:23px}.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#ffe7c2}.topright{text-align:right;font-size:12px}.wrap{max-width:1200px;margin:auto;padding:18px;display:grid;grid-template-columns:205px 1fr;gap:18px}.side,.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.side{padding:9px;height:max-content;position:sticky;top:12px}.nav{display:block;width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;font-weight:700;color:#665342;cursor:pointer;margin:2px 0}.nav.active,.nav:hover{background:#fff0d9;color:#a84b08}.main{min-width:0}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 16px}.head h1{font-size:25px;margin:0}.muted,.hint{color:var(--muted)}.hint{font-size:12px}.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--brand);color:white;font-weight:750;cursor:pointer}.btn.alt{background:#fff0d9;color:#a84b08}.btn.danger{background:#fff0f0;color:var(--red)}.btn.gray{background:#f4eee6;color:#665342}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:14px}.card{padding:15px}.label{font-size:12px;color:var(--muted)}.num{font-size:27px;font-weight:850;margin:4px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel{padding:16px;margin-bottom:13px}.panel h3{margin:0 0 12px;font-size:16px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}th{font-size:11px;text-transform:uppercase;color:var(--muted)}.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#f3eee7;font-size:11px;font-weight:750}.green{background:#e7f7ef;color:var(--green)}.red{background:#fff0f0;color:var(--red)}.amber{background:#fff5df;color:var(--amber)}.progress{height:8px;background:#f1e9df;border-radius:20px;overflow:hidden;min-width:70px}.progress i{display:block;height:100%;background:var(--brand2)}.barrow{display:grid;grid-template-columns:110px 1fr 42px;gap:8px;align-items:center;margin:10px 0;font-size:12px}.bar{height:10px;background:#f1e9df;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand2)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{max-width:230px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}.field label{font-size:12px;font-weight:750;color:#665342}input,select,textarea{width:100%;padding:10px;border:1px solid #e5d8c8;border-radius:9px;background:white;color:var(--ink);font:inherit}textarea{min-height:75px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.member-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:220px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:10px}.member-option{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fffaf3;cursor:pointer}.member-option input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--brand)}.member-option span{display:flex;flex-direction:column;min-width:0}.member-option small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.full{grid-column:1/-1}.modalback{position:fixed;inset:0;background:#17100b88;display:flex;justify-content:center;align-items:center;padding:14px;z-index:5}.modal{background:white;border-radius:16px;padding:18px;width:min(620px,100%);max-height:92vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalhead h2{font-size:19px;margin:0}.close{border:0;border-radius:8px;padding:6px 11px;background:#fff0d9;font-size:18px}.actions{display:flex;gap:6px;flex-wrap:wrap}.empty{text-align:center;color:var(--muted);padding:22px}.notice{background:#fff5df;border:1px solid #f1dfb7;color:#775313;padding:11px;border-radius:10px;font-size:12px;margin-bottom:13px}.hidden{display:none!important}.foot{text-align:center;padding:18px;color:#958575;font-size:11px}
 @media(max-width:800px){.wrap{grid-template-columns:1fr;padding:11px;gap:11px}.side{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.nav{text-align:center;padding:9px 5px;font-size:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.top{padding:13px}.head h1{font-size:22px}}
 @media(max-width:480px){.member-picker{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:12px}.num{font-size:23px}.topright{max-width:115px}.head{align-items:flex-start;flex-wrap:wrap}.toolbar input,.toolbar select{max-width:100%;flex:1 1 130px}input,select,textarea{font-size:16px}}
+
+.auth-locked .top,.auth-locked .wrap,.auth-locked .foot{display:none!important}
+#authGate{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#fff7e9,#fbe5c7)}
+.auth-locked #authGate{display:flex}
+.auth-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 14px 40px #8b4b1420}
+.auth-card h1{margin:0 0 5px;color:#a94706}.auth-card .field{margin-top:15px}
+.auth-error{color:#b42318;background:#fff0f0;border-radius:8px;padding:9px;font-size:13px;margin-top:12px}
+.auth-status{font-size:12px;color:var(--muted);margin-top:10px}
 </style></head>
-<body>
+<body class="auth-locked">
+<div id="authGate">
+ <div class="auth-card">
+  <div class="brand" style="color:#a94706">SB 360 <small style="color:#b56a28">TEAM & TASK MANAGEMENT</small></div>
+  <h1 style="margin-top:24px">Welcome back</h1>
+  <div class="muted">अपने Team Workspace में Login करें।</div>
+  <form id="loginForm">
+   <div class="field"><label>Email Address</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="name@example.com"></div>
+   <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+   <button id="loginBtn" class="btn" style="width:100%;margin-top:8px" type="submit">Login</button>
+  </form>
+  <div id="authMessage" aria-live="polite"></div>
+  <div class="auth-status">Secure sign-in powered by Supabase.</div>
+ </div>
+</div>
+
 <header class="top"><div class="brand">SB 360 <small>TEAM & TASK MANAGEMENT</small></div><div class="topright"><div id="today"></div><div>Team Workspace</div><button id="installBtn" class="btn alt hidden" style="margin-top:6px" onclick="installApp()">Install App</button></div></header>
 <div class="wrap"><aside class="side" id="nav">
 <button class="nav active" data-page="dashboard">▦ Dashboard</button><button class="nav" data-page="today">☀ Daily Work</button><button class="nav" data-page="tasks">☑ All Tasks</button><button class="nav" data-page="team">♙ Team Members</button><button class="nav" data-page="reports">▥ Performance</button>
@@ -48,4 +71,64 @@ function updateTask(key){let t=db.tasks.find(x=>x.id===key);if(!t)return;modal('
 function saveProgress(key){let t=db.tasks.find(x=>x.id===key),s=$('upStatus').value,p=Number($('upProgress').value),note=$('upNote').value;if(s==='Completed')p=100;else if(s==='Pending')p=0;else p=Math.min(99,Math.max(0,p));t.status=s;t.progress=p;t.history=t.history||[];t.history.push({at:new Date().toISOString(),status:s,progress:p,note});closeModal();save()}
 function deleteTask(key){if(confirm('Delete this task permanently?')){db.tasks=db.tasks.filter(t=>t.id!==key);save()}}
 renderAll();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* SB 360 Supabase client: publishable key only; database access is controlled by RLS. */
+const SB360_SUPABASE_URL = 'https://ypndwswsvttgdfjngfsi.supabase.co';
+const SB360_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Q8yf64AFedVqakjAFq42CQ_JIeC_sUj';
+let sb360Client = null;
+function authMessage(message, error=false){
+ const el=document.getElementById('authMessage');
+ if(el) el.innerHTML=message?'<div class="'+(error?'auth-error':'auth-status')+'">'+esc(message)+'</div>':'';
+}
+function lockApp(locked){document.body.classList.toggle('auth-locked',locked)}
+async function startSB360Auth(){
+ lockApp(true);
+ if(!window.supabase || !window.supabase.createClient){
+  authMessage('Login service load नहीं हो पाई। Internet connection जाँचकर page refresh करें।',true);return;
+ }
+ sb360Client=window.supabase.createClient(SB360_SUPABASE_URL,SB360_SUPABASE_PUBLISHABLE_KEY);
+ const {data:{session},error}=await sb360Client.auth.getSession();
+ if(error){authMessage('Session जाँचने में समस्या: '+error.message,true);return}
+ if(session) await acceptSB360Session(session);
+ document.getElementById('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=document.getElementById('loginBtn');btn.disabled=true;btn.textContent='Logging in…';authMessage('');
+  const email=document.getElementById('loginEmail').value.trim();
+  const password=document.getElementById('loginPassword').value;
+  const {data,error}=await sb360Client.auth.signInWithPassword({email,password});
+  btn.disabled=false;btn.textContent='Login';
+  if(error){authMessage('Login नहीं हुआ: '+error.message,true);return}
+  await acceptSB360Session(data.session);
+ });
+ sb360Client.auth.onAuthStateChange(async(event,session)=>{
+  if(event==='SIGNED_OUT'){lockApp(true);authMessage('आप Logout हो गए हैं।')}
+  if(event==='SIGNED_IN'&&session) await acceptSB360Session(session);
+ });
+}
+async function acceptSB360Session(session){
+ lockApp(true);authMessage('आपका Account verify किया जा रहा है…');
+ const {data:profile,error}=await sb360Client.from('profiles').select('id,full_name,email,role').eq('id',session.user.id).single();
+ if(error||!profile){
+  await sb360Client.auth.signOut();
+  authMessage('Profile नहीं मिला। Supabase Auth trigger और profiles table जाँचें। '+(error?.message||''),true);return;
+ }
+ window.sb360User={...profile,email:profile.email||session.user.email};
+ document.getElementById('authMessage').textContent='';
+ const header=document.querySelector('.topright');
+ if(header){
+  let badge=document.getElementById('signedInBadge');
+  if(!badge){badge=document.createElement('div');badge.id='signedInBadge';header.prepend(badge)}
+  badge.innerHTML='<div style="font-weight:700">'+esc(window.sb360User.full_name||window.sb360User.email)+'</div><div>'+esc(window.sb360User.role)+'</div><button class="btn alt" style="margin-top:5px" onclick="sb360Logout()">Logout</button>';
+ }
+ lockApp(false);
+}
+async function sb360Logout(){
+ if(!sb360Client)return;
+ const {error}=await sb360Client.auth.signOut();
+ if(error)alert('Logout error: '+error.message);
+}
+startSB360Auth().catch(e=>authMessage('Login initialize error: '+e.message,true));
+</script>
+</body></html>
