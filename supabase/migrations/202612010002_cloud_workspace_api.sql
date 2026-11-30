@@ -118,9 +118,13 @@ begin
       if not exists(select 1 from public.profiles where id=v_assignee) then
         raise exception 'Assignee profile not found';
       end if;
-      insert into public.task_assignments(task_id,user_id,status,progress_percent)
-      values(v_task_id,v_assignee,'Pending',0)
-      on conflict(task_id,user_id) do nothing;
+      if not exists (
+        select 1 from public.task_assignments
+        where task_id=v_task_id and user_id=v_assignee
+      ) then
+        insert into public.task_assignments(task_id,user_id,status,progress_percent)
+        values(v_task_id,v_assignee,'Pending',0);
+      end if;
     end loop;
   end if;
   return v_task_id;
