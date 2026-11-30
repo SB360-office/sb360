@@ -48,6 +48,7 @@ begin
             'updated_at', a.updated_at
           ))
           from public.task_assignments a where a.task_id = t.id
+            and (v_role in ('admin','manager') or a.user_id = v_uid)
         ), '[]'::jsonb),
         'updates', coalesce((
           select jsonb_agg(jsonb_build_object(
@@ -58,6 +59,7 @@ begin
             'created_at', u.created_at
           ) order by u.created_at)
           from public.task_updates u where u.task_id = t.id
+            and (v_role in ('admin','manager') or u.assignment_id in (select a2.id from public.task_assignments a2 where a2.task_id = t.id and a2.user_id = v_uid))
         ), '[]'::jsonb)
       ) order by t.created_at desc)
       from public.tasks t
@@ -167,6 +169,6 @@ begin
 end;
 $$;
 
-grant execute on function public.sb360_workspace_snapshot() to authenticated;
+revoke all on function public.sb360_workspace_snapshot() from public, anon;\nrevoke all on function public.sb360_save_task(uuid,text,text,text,date,date,uuid[]) from public, anon;\nrevoke all on function public.sb360_update_assignment(uuid,text,integer,text) from public, anon;\ngrant execute on function public.sb360_workspace_snapshot() to authenticated;
 grant execute on function public.sb360_save_task(uuid,text,text,text,date,date,uuid[]) to authenticated;
 grant execute on function public.sb360_update_assignment(uuid,text,integer,text) to authenticated;
