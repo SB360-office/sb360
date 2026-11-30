@@ -33,7 +33,7 @@ begin
         'username', p.username, 'role', p.role
       ) order by p.full_name)
       from public.profiles p
-      where v_role in ('admin','manager') or p.id = v_uid
+      where true
     ), '[]'::jsonb),
     'tasks', coalesce((
       select jsonb_agg(jsonb_build_object(
@@ -48,7 +48,6 @@ begin
             'updated_at', a.updated_at
           ))
           from public.task_assignments a where a.task_id = t.id
-            and (v_role in ('admin','manager') or a.user_id = v_uid)
         ), '[]'::jsonb),
         'updates', coalesce((
           select jsonb_agg(jsonb_build_object(
@@ -59,12 +58,10 @@ begin
             'created_at', u.created_at
           ) order by u.created_at)
           from public.task_updates u where u.task_id = t.id
-            and (v_role in ('admin','manager') or u.assignment_id in (select a2.id from public.task_assignments a2 where a2.task_id = t.id and a2.user_id = v_uid))
         ), '[]'::jsonb)
       ) order by t.created_at desc)
       from public.tasks t
-      where (v_role in ('admin','manager') and (v_team_id is null or t.team_id = v_team_id))
-         or exists (select 1 from public.task_assignments a where a.task_id = t.id and a.user_id = v_uid)
+      where (v_team_id is null or t.team_id = v_team_id)
     ), '[]'::jsonb)
   ) into v_result;
   return v_result;
