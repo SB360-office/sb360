@@ -12,7 +12,7 @@
 
 .auth-locked .top,.auth-locked .wrap,.auth-locked .foot{display:none!important}
 #authGate{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#fff7e9,#fbe5c7)}
-.auth-locked #authGate{display:flex}
+.auth-locked #authGate{display:flex}\n.password-locked .top,.password-locked .wrap,.password-locked .foot{display:none!important}\n#passwordGate{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#fff7e9,#fbe5c7)}\n.password-locked #passwordGate{display:flex}
 .auth-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 14px 40px #8b4b1420}
 .auth-card h1{margin:0 0 5px;color:#a94706}.auth-card .field{margin-top:15px}
 .auth-error{color:#b42318;background:#fff0f0;border-radius:8px;padding:9px;font-size:13px;margin-top:12px}
@@ -33,6 +33,7 @@
   <div class="auth-status">Secure sign-in powered by Supabase.</div>
  </div>
 </div>
+<div id="passwordGate"><div class="auth-card"><div class="brand" style="color:#a94706">SB 360 <small style="color:#b56a28">SECURITY SETUP</small></div><h1 style="margin-top:24px">Set a new password</h1><div class="muted">पहली Login पर सुरक्षा के लिए अपना नया Password बनाएँ।</div><form id="firstPasswordForm"><div class="field"><label>New Password</label><input id="firstNewPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label>Confirm New Password</label><input id="firstConfirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button id="saveFirstPasswordBtn" class="btn" style="width:100%;margin-top:8px" type="submit">Save New Password</button></form><div id="passwordMessage" aria-live="polite"></div><button class="btn alt" style="width:100%;margin-top:10px" onclick="sb360Logout()">Logout</button></div></div>
 
 <header class="top"><div class="brand">SB 360 <small>TEAM & TASK MANAGEMENT</small></div><div class="topright"><div id="today"></div><div>Team Workspace</div><button id="installBtn" class="btn alt hidden" style="margin-top:6px" onclick="installApp()">Install App</button></div></header>
 <div class="wrap"><aside class="side" id="nav">
@@ -107,7 +108,7 @@ function authMessage(message, error=false){
  const el=document.getElementById('authMessage');
  if(el) el.innerHTML=message?'<div class="'+(error?'auth-error':'auth-status')+'">'+esc(message)+'</div>':'';
 }
-function lockApp(locked){document.body.classList.toggle('auth-locked',locked)}
+function lockApp(locked){document.body.classList.toggle('auth-locked',locked);if(locked)document.body.classList.remove('password-locked')}
 async function startSB360Auth(){
  lockApp(true);
  if(!window.supabase || !window.supabase.createClient){
@@ -141,6 +142,8 @@ async function acceptSB360Session(session){
   authMessage('Profile नहीं मिला। Supabase Auth trigger और profiles table जाँचें। '+(error?.message||''),true);return;
  }
  window.sb360User={...profile,email:profile.email||session.user.email};
+ if(profile.must_change_password===true){document.body.classList.remove('auth-locked');document.body.classList.add('password-locked');setupFirstPasswordForm();return}
+ document.body.classList.remove('password-locked');
  document.getElementById('authMessage').textContent='';
  const header=document.querySelector('.topright');
  if(header){
@@ -153,6 +156,26 @@ async function acceptSB360Session(session){
  const loginField=document.getElementById('loginEmail');
  if(loginField)loginField.placeholder='Login ID or admin email';
  lockApp(false);
+}
+function passwordMessage(message,error=false){const el=document.getElementById('passwordMessage');if(el)el.innerHTML=message?'<div class="'+(error?'auth-error':'notice')+'">'+esc(message)+'</div>':''}
+function setupFirstPasswordForm(){
+ const form=document.getElementById('firstPasswordForm');if(!form||form.dataset.ready)return;form.dataset.ready='1';
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const p=document.getElementById('firstNewPassword').value,c=document.getElementById('firstConfirmPassword').value;
+  if(p.length<8){passwordMessage('Password कम से कम 8 characters का होना चाहिए।',true);return}
+  if(p!==c){passwordMessage('दोनों Password एक जैसे नहीं हैं।',true);return}
+  const btn=document.getElementById('saveFirstPasswordBtn');btn.disabled=true;btn.textContent='Saving…';passwordMessage('');
+  try{
+   const {error}=await sb360Client.auth.updateUser({password:p});if(error)throw error;
+   const {data,error:fnError}=await sb360Client.functions.invoke('change-own-password',{body:{passwordChanged:true}});
+   if(fnError||!data?.success)throw new Error(fnError?.message||data?.error||'Password status could not be saved. Please retry.');
+   window.sb360User.must_change_password=false;document.body.classList.remove('password-locked');
+   document.getElementById('firstPasswordForm').reset();lockApp(false);
+   const header=document.querySelector('.topright');if(header){let badge=document.getElementById('signedInBadge');if(!badge){badge=document.createElement('div');badge.id='signedInBadge';header.prepend(badge)}badge.innerHTML='<div style="font-weight:700">'+esc(window.sb360User.full_name||window.sb360User.email)+'</div><div>'+esc(window.sb360User.role)+'</div><button class="btn alt" style="margin-top:5px" onclick="sb360Logout()">Logout</button>'}
+   const createBtn=document.getElementById('addEmployeeAccountBtn');if(createBtn)createBtn.classList.toggle('hidden',window.sb360User.role!=='admin');
+   authMessage('');
+  }catch(err){passwordMessage(err.message||'Password save नहीं हुआ।',true);btn.disabled=false;btn.textContent='Save New Password'}
+ });
 }
 async function sb360Logout(){
  if(!sb360Client)return;
