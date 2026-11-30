@@ -184,4 +184,141 @@ async function sb360Logout(){
 }
 startSB360Auth().catch(e=>authMessage('Login initialize error: '+e.message,true));
 </script>
+
+<script>
+/* SB 360 cloud workspace adapter. Local browser data is preserved; cloud data is held in memory. */
+let sb360CloudMode=false, sb360CloudBusy=false, sb360Snapshot=null;
+const sb360Uuid=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(id||''));
+function save(){ if(sb360CloudMode){renderAll();return;} try{localStorage.setItem(KEY,JSON.stringify(db));renderAll()}catch(e){alert('Browser storage full or unavailable. Please export a backup.')} }
+function sb360CanManage(){return ['admin','manager'].includes(window.sb360User?.role)}
+function sb360MapSnapshot(s){
+ const profiles=Array.isArray(s.profiles)?s.profiles:[];
+ const tasks=Array.isArray(s.tasks)?s.tasks:[];
+ const members=profiles.map(p=>({id:p.id,name:p.full_name||p.username||'Team Member',email:p.email||'',role:p.role==='admin'?'Admin':p.role==='manager'?'Manager':'Employee',loginId:p.username||''}));
+ const mapped=tasks.map(t=>{
+  const assignments=(t.assignments||[]).map(a=>({...a,memberName:profiles.find(p=>p.id===a.user_id)?.full_name||'Team Member'}));
+  const avg=assignments.length?Math.round(assignments.reduce((n,a)=>n+Number(a.progress_percent||0),0)/assignments.length):0;
+  const completed=assignments.length>0&&assignments.every(a=>a.status==='Completed');
+  const statuses=assignments.map(a=>a.status);
+  const status=completed?'Completed':statuses.includes('In Progress')?'In Progress':statuses.includes('On Hold')?'On Hold':'Pending';
+  const updates=(t.updates||[]).map(u=>({at:u.created_at,status:u.new_status||'',progress:u.new_progress??0,note:u.comment||'Progress updated',author_id:u.author_id,assignment_id:u.assignment_id}));
+  return {id:t.id,title:t.title,description:t.description||'',memberIds:assignments.map(a=>a.user_id),assignments,start:t.start_date||'',due:t.deadline||'',priority:t.priority||'Low',status,progress:completed?100:avg,createdAt:t.created_at,history:updates,cloud:true};
+ });
+ db={members,tasks:mapped};
+}
+async function sb360LoadCloudWorkspace(){
+ if(!sb360Client||!window.sb360User)return;
+ sb360CloudBusy=true;
+ try{
+  const {data,error}=await sb360Client.rpc('sb360_workspace_snapshot');
+  if(error)throw error;
+  if(!data||!Array.isArray(data.profiles)||!Array.isArray(data.tasks))throw new Error('Cloud workspace response format is invalid');
+  sb360Snapshot=data;sb360MapSnapshot(data);sb360CloudMode=true;renderAll();
+  const note=document.getElementById('cloudSyncNote');
+  if(note)note.textContent='Cloud connected • '+db.members.length+' members • '+db.tasks.length+' tasks';
+ }catch(e){
+  sb360CloudMode=false;
+  const note=document.getElementById('cloudSyncNote');
+  if(note)note.textContent='Cloud sync error: '+(e.message||'Unable to load workspace');
+  console.error('SB360 cloud load:',e);
+  alert('Cloud workspace load नहीं हुआ: '+(e.message||'Unknown error')+'. SQL migration और RLS जाँचें।');
+ }finally{sb360CloudBusy=false}
+}
+async function acceptSB360Session(session){
+ lockApp(true);authMessage('आपका Account verify किया जा रहा है…');
+ const {data:profile,error}=await sb360Client.from('profiles').select('id,full_name,email,role,username,must_change_password').eq('id',session.user.id).single();
+ if(error||!profile){await sb360Client.auth.signOut();authMessage('Profile नहीं मिला। '+(error?.message||''),true);return}
+ window.sb360User={...profile,email:profile.email||session.user.email};
+ if(profile.must_change_password===true){document.body.classList.remove('auth-locked');document.body.classList.add('password-locked');setupFirstPasswordForm();return}
+ document.body.classList.remove('password-locked');$('authMessage').textContent='';
+ const header=document.querySelector('.topright');
+ if(header){let badge=$('signedInBadge');if(!badge){badge=document.createElement('div');badge.id='signedInBadge';header.prepend(badge)}badge.innerHTML='<div style="font-weight:700">'+esc(profile.full_name||profile.email)+'</div><div>'+esc(profile.role)+'</div><button class="btn alt" style="margin-top:5px" onclick="sb360Logout()">Logout</button><div id="cloudSyncNote" class="hint">Connecting cloud…</div>'}
+ $('addEmployeeAccountBtn').classList.toggle('hidden',profile.role!=='admin');
+ document.querySelectorAll('.nav').forEach(b=>{if(profile.role==='employee'&&b.dataset.page==='team')b.classList.add('hidden');});
+ if(!sb360CanManage()){
+  document.querySelectorAll('button[onclick="taskForm()"]').forEach(b=>b.classList.add('hidden'));
+  $('addEmployeeAccountBtn').classList.add('hidden');
+ }
+ await sb360LoadCloudWorkspace();
+ lockApp(false);
+}
+function renderTasks(){
+ const q=($('search')?.value||'').toLowerCase(),fs=$('filterStatus')?.value||'',fm=$('filterMember')?.value||'';
+ if($('filterMember'))$('filterMember').innerHTML='<option value="">All members</option>'+db.members.map(m=>'<option value="'+m.id+'" '+(fm===m.id?'selected':'')+'>'+esc(m.name)+'</option>').join('');
+ const rows=db.tasks.filter(t=>(!fs||statusOf(t)===fs)&&(!fm||membersFor(t).includes(fm))&&(t.title+' '+assignedNames(t)).toLowerCase().includes(q)).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+ $('taskRows').innerHTML=rows.length?rows.map(t=>{
+  const actions=sb360CanManage()?'<button class="btn alt" onclick="updateTask(\''+t.id+'\')">Progress</button><button class="btn gray" onclick="taskForm(\''+t.id+'\')">Edit</button><button class="btn danger" onclick="deleteTask(\''+t.id+'\')">Delete</button>':'<button class="btn alt" onclick="updateTask(\''+t.id+'\')">Update My Progress</button>';
+  const detail=(t.assignments||[]).map(a=>'<div class="hint">'+esc(a.memberName)+': '+esc(a.status)+' · '+a.progress_percent+'%</div>').join('');
+  return '<tr><td><b>'+esc(t.title)+'</b><div class="hint">'+esc(t.description||'')+'</div>'+detail+'</td><td>'+esc(assignedNames(t))+'</td><td>'+esc(t.due||'—')+(overdue(t)?'<div class="badge red">'+lateDays(t)+' days late</div>':'')+'</td><td><span class="badge '+(t.priority==='High'?'red':t.priority==='Medium'?'amber':'')+'">'+esc(t.priority||'Low')+'</span></td><td><div>'+pctOf(t)+'%</div><div class="progress"><i style="width:'+pctOf(t)+'%"></i></div></td><td><span class="badge '+(statusOf(t)==='Completed'?'green':overdue(t)?'red':statusOf(t)==='On Hold'?'amber':'')+'">'+esc(statusOf(t))+'</span></td><td><div class="actions">'+actions+'</div></td></tr>'
+ }).join(''):'<tr><td colspan="7" class="empty">No cloud tasks assigned yet.</td></tr>';
+}
+function renderTeam(){
+ $('memberRows').innerHTML=db.members.length?db.members.map(m=>{let a=tasksFor(m);return '<tr><td><b>'+esc(m.name)+'</b><div class="hint">'+esc(m.loginId||m.email||'')+'</div></td><td>'+esc(m.role)+'</td><td>'+a.length+'</td><td>'+a.filter(t=>(t.assignments||[]).some(x=>x.user_id===m.id&&x.status==='Completed')).length+'</td><td>'+a.filter(t=>(t.assignments||[]).some(x=>x.user_id===m.id&&x.status!=='Completed')).length+'</td><td>'+(sb360CanManage()?'<span class="hint">Cloud account</span>':'')+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No cloud team members.</td></tr>';
+}
+function taskForm(key){
+ if(!sb360CanManage()){alert('Only Admin or Manager can assign tasks.');return}
+ const t=db.tasks.find(x=>x.id===key)||{},selected=membersFor(t);
+ const cloudMembers=db.members.filter(m=>sb360Uuid(m.id));
+ const picker=cloudMembers.length?'<div class="member-picker">'+cloudMembers.map(m=>'<label class="member-option"><input type="checkbox" name="memberIds" value="'+m.id+'" '+(selected.includes(m.id)?'checked':'')+'><span><b>'+esc(m.name)+'</b><small>'+esc(m.role)+'</small></span></label>').join('')+'</div>':'<div class="notice">Cloud team में अभी कोई employee profile नहीं है। पहले Create Employee Login करें।';
+ modal(key?'Edit Cloud Task':'Assign Cloud Task','<form id="taskForm"><div class="field"><label>Task Title</label><input name="title" required value="'+esc(t.title||'')+'"></div><div class="field"><label>Description / Instructions</label><textarea name="description">'+esc(t.description||'')+'</textarea></div><div class="field"><label>Assign To</label>'+picker+'</div><div class="formgrid"><div class="field"><label>Start Date</label><input type="date" name="start" value="'+(t.start||today())+'"></div><div class="field"><label>Deadline</label><input type="date" name="due" value="'+(t.due||'')+'"></div><div class="field"><label>Priority</label><select name="priority">'+['Low','Medium','High'].map(x=>'<option '+((t.priority||'Medium')===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div></div></form><div class="actions" style="justify-content:flex-end"><button class="btn gray" onclick="closeModal()">Cancel</button><button class="btn" onclick="saveTaskCloud(\''+(key||'')+'\')">Save to Cloud</button></div>');
+}
+async function saveTaskCloud(key){
+ const form=$('taskForm');if(!form.reportValidity())return;
+ const fd=new FormData(form),ids=Array.from(form.querySelectorAll('input[name=memberIds]:checked')).map(x=>x.value);
+ const old=db.tasks.find(t=>t.id===key);
+ try{
+  const {data,error}=await sb360Client.rpc('sb360_save_task',{p_task_id:key||null,p_title:String(fd.get('title')).trim(),p_description:fd.get('description')||null,p_priority:fd.get('priority'),p_start_date:fd.get('start')||null,p_deadline:fd.get('due')||null,p_assignee_ids:ids});
+  if(error)throw error;
+  closeModal();await sb360LoadCloudWorkspace();
+ }catch(e){alert('Task cloud में save नहीं हुआ: '+(e.message||'Unknown error'))}
+}
+function updateTask(key){
+ const t=db.tasks.find(x=>x.id===key);if(!t)return;
+ let available=(t.assignments||[]).filter(a=>sb360CanManage()||a.user_id===window.sb360User?.id);
+ if(!available.length){alert('आपके लिए इस Task में assignment नहीं मिला।');return}
+ const options=available.map(a=>'<option value="'+a.id+'">'+esc(a.memberName)+' — '+esc(a.status)+' ('+a.progress_percent+'%)</option>').join('');
+ const first=available[0];
+ modal('Update Task Progress','<div class="field"><label>Team Member Assignment</label><select id="cloudAssignment">'+options+'</select></div><div class="field"><label>Status</label><select id="upStatus">'+['Pending','In Progress','On Hold','Completed'].map(x=>'<option '+(first.status===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="field"><label>Progress %</label><input id="upProgress" type="number" min="0" max="100" value="'+first.progress_percent+'"></div><div class="field"><label>Comment / Work Update</label><textarea id="upNote" placeholder="What work is completed?"></textarea></div><div class="actions" style="justify-content:flex-end"><button class="btn" onclick="saveProgressCloud(\''+key+'\')">Save Update</button></div><div class="hint" style="margin-top:10px">Task updates are recorded in cloud history.</div>');
+ $('cloudAssignment').addEventListener('change',()=>{const a=available.find(x=>x.id===$('cloudAssignment').value);if(a){$('upStatus').value=a.status;$('upProgress').value=a.progress_percent}});
+}
+async function saveProgressCloud(key){
+ const aid=$('cloudAssignment').value,s=$('upStatus').value,p=Number($('upProgress').value),comment=$('upNote').value;
+ try{const {error}=await sb360Client.rpc('sb360_update_assignment',{p_assignment_id:aid,p_status:s,p_progress:p,p_comment:comment||null});if(error)throw error;closeModal();await sb360LoadCloudWorkspace()}catch(e){alert('Progress save नहीं हुई: '+(e.message||'Unknown error'))}
+}
+async function deleteTask(key){
+ if(!sb360CanManage()||!confirm('क्या आप यह Cloud Task स्थायी रूप से हटाना चाहते हैं?'))return;
+ const {error}=await sb360Client.from('tasks').delete().eq('id',key);
+ if(error){alert('Task delete नहीं हुआ: '+error.message);return}
+ await sb360LoadCloudWorkspace();
+}
+async function saveTask(){alert('Cloud tasks के लिए Assign Task form का Save to Cloud उपयोग करें।')}
+async function saveProgress(){alert('Cloud task progress के लिए Update My Progress उपयोग करें।')}
+function renderDaily(){
+ const mine=db.tasks.map(t=>({...t,assignments:(t.assignments||[]).filter(a=>sb360CanManage()||a.user_id===window.sb360User?.id)}));
+ const groups=[['Due Today',t=>t.due===today()&&statusOf(t)!=='Completed'],['Overdue',overdue],['Pending',t=>statusOf(t)==='Pending'&&!overdue(t)],['In Progress',t=>statusOf(t)==='In Progress']];
+ $('dailyLists').innerHTML=groups.map(([name,fn])=>{const a=mine.filter(fn);return '<div class="panel"><h3>'+name+' <span class="badge">'+a.length+'</span></h3>'+(a.length?a.map(t=>'<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>'+esc(t.title)+'</b><div class="hint">'+esc(assignedNames(t))+' • '+esc(t.due||'No deadline')+' • '+pctOf(t)+'%</div><button class="btn alt" style="margin-top:5px" onclick="updateTask(\''+t.id+'\')">Update Progress</button></div>').join(''):'<div class="hint">Nothing here.</div>')+'</div>'}).join('');
+}
+function renderDashboard(){
+ const ts=db.tasks,done=ts.filter(t=>statusOf(t)==='Completed').length,avg=ts.length?Math.round(ts.reduce((s,t)=>s+pctOf(t),0)/ts.length):0;
+ $('mTeam').textContent=db.members.length;$('mTotal').textContent=ts.length;$('mDone').textContent=done;$('mLate').textContent=ts.filter(overdue).length;$('mProgress').textContent=ts.filter(t=>statusOf(t)==='In Progress').length;$('mPending').textContent=ts.filter(t=>statusOf(t)==='Pending').length;$('mPercent').textContent=avg+'%';$('mDue').textContent=ts.filter(t=>t.due===today()&&statusOf(t)!=='Completed').length;
+ $('teamBars').innerHTML=db.members.map(m=>{let a=tasksFor(m),p=a.length?Math.round(a.reduce((s,t)=>s+(t.assignments?.find(x=>x.user_id===m.id)?.progress_percent||0),0)/a.length):0;return '<div class="barrow"><b>'+esc(m.name)+'</b><div class="bar"><i style="width:'+p+'%"></i></div><span>'+p+'%</span></div>'}).join('')||'No team data';
+ const alerts=ts.filter(t=>overdue(t)||statusOf(t)==='On Hold'||statusOf(t)==='Pending').slice(0,8);
+ $('attention').innerHTML=alerts.map(t=>'<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>'+esc(t.title)+'</b><div class="hint">'+esc(assignedNames(t))+' • '+esc(statusOf(t))+'</div></div>').join('')||'No pending alerts.';
+}
+async function createEmployeeAccount(){
+ const form=$('employeeAccountForm');if(!form.reportValidity())return;
+ const fd=new FormData(form),payload={full_name:String(fd.get('full_name')).trim(),username:String(fd.get('username')).trim(),password:String(fd.get('password'))},btn=$('createEmployeeBtn'),msg=$('employeeAccountMessage');
+ btn.disabled=true;btn.textContent='Creating…';
+ try{const {data,error}=await sb360Client.functions.invoke('create-employee',{body:payload});if(error)throw error;if(!data?.success)throw new Error(data?.error||'Account creation failed');msg.innerHTML='<div class="notice">Account created: <b>'+esc(data.employee.full_name)+'</b> · Login ID: <b>'+esc(data.employee.username)+'</b>. Temporary password is not shown again; record it securely.</div>';btn.textContent='Created';await sb360LoadCloudWorkspace()}catch(e){msg.innerHTML='<div class="auth-error">'+esc(e.message||'Create failed')+'</div>';btn.disabled=false;btn.textContent='Create Account'}
+}
+function setupFirstPasswordForm(){
+ const form=$('firstPasswordForm');if(!form||form.dataset.cloudReady)return;form.dataset.cloudReady='1';
+ form.addEventListener('submit',async e=>{e.preventDefault();const p=$('firstNewPassword').value,c=$('firstConfirmPassword').value;if(p.length<8||p!==c){passwordMessage(p.length<8?'Password कम से कम 8 characters का होना चाहिए।':'दोनों Password एक जैसे नहीं हैं।',true);return}
+ const btn=$('saveFirstPasswordBtn');btn.disabled=true;btn.textContent='Saving…';
+ try{const {error}=await sb360Client.auth.updateUser({password:p});if(error)throw error;const {data,error:fnError}=await sb360Client.functions.invoke('change-own-password',{body:{passwordChanged:true}});if(fnError||!data?.success)throw new Error(fnError?.message||data?.error||'Password status update failed');window.sb360User.must_change_password=false;document.body.classList.remove('password-locked');form.reset();await sb360LoadCloudWorkspace();lockApp(false);const header=document.querySelector('.topright');if(header){let badge=$('signedInBadge');if(!badge){badge=document.createElement('div');badge.id='signedInBadge';header.prepend(badge)}badge.innerHTML='<div style="font-weight:700">'+esc(window.sb360User.full_name)+'</div><div>'+esc(window.sb360User.role)+'</div><button class="btn alt" onclick="sb360Logout()">Logout</button><div id="cloudSyncNote" class="hint">Cloud connected</div>'} $('addEmployeeAccountBtn').classList.toggle('hidden',window.sb360User.role!=='admin');}catch(err){passwordMessage(err.message,true);btn.disabled=false;btn.textContent='Save New Password'}});
+}
+const oldCreateEmployeeForm=employeeAccountForm;
+function employeeAccountForm(){if(window.sb360User?.role!=='admin'){alert('Only Admin can create employee accounts.');return}oldCreateEmployeeForm()}
+</script>
+
 </body></html>
