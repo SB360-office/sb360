@@ -131,7 +131,7 @@ async function startSB360Auth(){
  });
  sb360Client.auth.onAuthStateChange(async(event,session)=>{
   if(event==='SIGNED_OUT'){lockApp(true);authMessage('आप Logout हो गए हैं।')}
-  if(event==='SIGNED_IN'&&session) await acceptSB360Session(session);
+  // Login form calls acceptSB360Session after signInWithPassword; avoid handling SIGNED_IN twice.
  });
 }
 async function acceptSB360Session(session){
