@@ -166,6 +166,9 @@ begin
 end;
 $$;
 
-revoke all on function public.sb360_workspace_snapshot() from public, anon;\nrevoke all on function public.sb360_save_task(uuid,text,text,text,date,date,uuid[]) from public, anon;\nrevoke all on function public.sb360_update_assignment(uuid,text,integer,text) from public, anon;\ngrant execute on function public.sb360_workspace_snapshot() to authenticated;
+revoke all on function public.sb360_workspace_snapshot() from public, anon;
+revoke all on function public.sb360_save_task(uuid,text,text,text,date,date,uuid[]) from public, anon;
+revoke all on function public.sb360_update_assignment(uuid,text,integer,text) from public, anon;
+grant execute on function public.sb360_workspace_snapshot() to authenticated;
 grant execute on function public.sb360_save_task(uuid,text,text,text,date,date,uuid[]) to authenticated;
 grant execute on function public.sb360_update_assignment(uuid,text,integer,text) to authenticated;
