@@ -249,7 +249,7 @@ function renderTasks(){
  $('taskRows').innerHTML=rows.length?rows.map(t=>{
   const actions=sb360CanManage()?'<button class="btn alt" onclick="updateTask(\''+t.id+'\')">Progress</button><button class="btn gray" onclick="taskForm(\''+t.id+'\')">Edit</button><button class="btn danger" onclick="deleteTask(\''+t.id+'\')">Delete</button>':'<button class="btn alt" onclick="updateTask(\''+t.id+'\')">Update My Progress</button>';
   const detail=(t.assignments||[]).map(a=>'<div class="hint">'+esc(a.memberName)+': '+esc(a.status)+' · '+a.progress_percent+'%</div>').join('');
-  return '<tr><td><b>'+esc(t.title)+'</b><div class="hint">'+esc(t.description||'')+'</div>'+detail+'</td><td>'+esc(assignedNames(t))+'</td><td>'+esc(t.due||'—')+(overdue(t)?'<div class="badge red">'+lateDays(t)+' days late</div>':'')+'</td><td><span class="badge '+(t.priority==='High'?'red':t.priority==='Medium'?'amber':'')+'">'+esc(t.priority||'Low')+'</span></td><td><div>'+pctOf(t)+'%</div><div class="progress"><i style="width:'+pctOf(t)+'%"></i></div></td><td><span class="badge '+(statusOf(t)==='Completed'?'green':overdue(t)?'red':statusOf(t)==='On Hold'?'amber':'')+'">'+esc(statusOf(t))+'</span></td><td><div class="actions">'+actions+'</div></td></tr>'
+  return '<tr id="task-row-'+t.id+'"><td><b>'+esc(t.title)+'</b><div class="hint">'+esc(t.description||'')+'</div>'+detail+'</td><td>'+esc(assignedNames(t))+'</td><td>'+esc(t.due||'—')+(overdue(t)?'<div class="badge red">'+lateDays(t)+' days late</div>':'')+'</td><td><span class="badge '+(t.priority==='High'?'red':t.priority==='Medium'?'amber':'')+'">'+esc(t.priority||'Low')+'</span></td><td><div>'+pctOf(t)+'%</div><div class="progress"><i style="width:'+pctOf(t)+'%"></i></div></td><td><span class="badge '+(statusOf(t)==='Completed'?'green':overdue(t)?'red':statusOf(t)==='On Hold'?'amber':'')+'">'+esc(statusOf(t))+'</span></td><td><div class="actions">'+actions+'</div></td></tr>'
  }).join(''):'<tr><td colspan="7" class="empty">No cloud tasks assigned yet.</td></tr>';
 }
 function renderTeam(){
@@ -303,7 +303,12 @@ function renderDashboard(){
  $('mTeam').textContent=db.members.length;$('mTotal').textContent=ts.length;$('mDone').textContent=done;$('mLate').textContent=ts.filter(overdue).length;$('mProgress').textContent=ts.filter(t=>statusOf(t)==='In Progress').length;$('mPending').textContent=ts.filter(t=>statusOf(t)==='Pending').length;$('mPercent').textContent=avg+'%';$('mDue').textContent=ts.filter(t=>t.due===today()&&statusOf(t)!=='Completed').length;
  $('teamBars').innerHTML=db.members.map(m=>{let a=tasksFor(m),p=a.length?Math.round(a.reduce((s,t)=>s+(t.assignments?.find(x=>x.user_id===m.id)?.progress_percent||0),0)/a.length):0;return '<div class="barrow"><b>'+esc(m.name)+'</b><div class="bar"><i style="width:'+p+'%"></i></div><span>'+p+'%</span></div>'}).join('')||'No team data';
  const alerts=ts.filter(t=>overdue(t)||statusOf(t)==='On Hold'||statusOf(t)==='Pending').slice(0,8);
- $('attention').innerHTML=alerts.map(t=>'<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>'+esc(t.title)+'</b><div class="hint">'+esc(assignedNames(t))+' • '+esc(statusOf(t))+'</div></div>').join('')||'No pending alerts.';
+ $('attention').innerHTML=alerts.map(t=>'<div role="button" tabindex="0" onclick="openTaskFromDashboard(\\''+t.id+'\\')" onkeydown="if(event.key===\\'Enter\\'||event.key===\\' \\')openTaskFromDashboard(\\''+t.id+'\\')" style="padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px" title="Open task"><b>'+esc(t.title)+'</b><div class="hint">'+esc(assignedNames(t))+' • '+esc(statusOf(t))+' · Open task ↗</div></div>').join('')||'No pending alerts.';
+}
+function openTaskFromDashboard(id){
+ showPage('tasks');
+ const row=document.getElementById('task-row-'+id);
+ if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.style.outline='2px solid #d97706';row.style.outlineOffset='3px';}
 }
 async function createEmployeeAccount(){
  const form=$('employeeAccountForm');if(!form.reportValidity())return;
