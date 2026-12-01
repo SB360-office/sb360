@@ -9,8 +9,35 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.top{background:linear-gradient(115deg,#a94706,#d97706 65%,#e99524);color:white;padding:16px max(16px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;font-size:23px}.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#ffe7c2}.topright{text-align:right;font-size:12px}.wrap{max-width:1200px;margin:auto;padding:18px;display:grid;grid-template-columns:205px 1fr;gap:18px}.side,.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.side{padding:9px;height:max-content;position:sticky;top:12px}.nav{display:block;width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;font-weight:700;color:#665342;cursor:pointer;margin:2px 0}.nav.active,.nav:hover{background:#fff0d9;color:#a84b08}.main{min-width:0}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 16px}.head h1{font-size:25px;margin:0}.muted,.hint{color:var(--muted)}.hint{font-size:12px}.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--brand);color:white;font-weight:750;cursor:pointer}.btn.alt{background:#fff0d9;color:#a84b08}.btn.danger{background:#fff0f0;color:var(--red)}.btn.gray{background:#f4eee6;color:#665342}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:14px}.card{padding:15px}.label{font-size:12px;color:var(--muted)}.num{font-size:27px;font-weight:850;margin:4px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel{padding:16px;margin-bottom:13px}.panel h3{margin:0 0 12px;font-size:16px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}th{font-size:11px;text-transform:uppercase;color:var(--muted)}.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#f3eee7;font-size:11px;font-weight:750}.green{background:#e7f7ef;color:var(--green)}.red{background:#fff0f0;color:var(--red)}.amber{background:#fff5df;color:var(--amber)}.progress{height:8px;background:#f1e9df;border-radius:20px;overflow:hidden;min-width:70px}.progress i{display:block;height:100%;background:var(--brand2)}.barrow{display:grid;grid-template-columns:110px 1fr 42px;gap:8px;align-items:center;margin:10px 0;font-size:12px}.bar{height:10px;background:#f1e9df;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand2)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{max-width:230px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}.field label{font-size:12px;font-weight:750;color:#665342}input,select,textarea{width:100%;padding:10px;border:1px solid #e5d8c8;border-radius:9px;background:white;color:var(--ink);font:inherit}textarea{min-height:75px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.member-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:220px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:10px}.member-option{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fffaf3;cursor:pointer}.member-option input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--brand)}.member-option span{display:flex;flex-direction:column;min-width:0}.member-option small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.full{grid-column:1/-1}.modalback{position:fixed;inset:0;background:#17100b88;display:flex;justify-content:center;align-items:center;padding:14px;z-index:5}.modal{background:white;border-radius:16px;padding:18px;width:min(620px,100%);max-height:92vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalhead h2{font-size:19px;margin:0}.close{border:0;border-radius:8px;padding:6px 11px;background:#fff0d9;font-size:18px}.actions{display:flex;gap:6px;flex-wrap:wrap}.empty{text-align:center;color:var(--muted);padding:22px}.notice{background:#fff5df;border:1px solid #f1dfb7;color:#775313;padding:11px;border-radius:10px;font-size:12px;margin-bottom:13px}.hidden{display:none!important}.foot{text-align:center;padding:18px;color:#958575;font-size:11px}
 @media(max-width:800px){.wrap{grid-template-columns:1fr;padding:11px;gap:11px}.side{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.nav{text-align:center;padding:9px 5px;font-size:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.top{padding:13px}.head h1{font-size:22px}}
 @media(max-width:480px){.member-picker{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:12px}.num{font-size:23px}.topright{max-width:115px}.head{align-items:flex-start;flex-wrap:wrap}.toolbar input,.toolbar select{max-width:100%;flex:1 1 130px}input,select,textarea{font-size:16px}}
+
+.auth-locked .top,.auth-locked .wrap,.auth-locked .foot{display:none!important}
+#authGate{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#fff7e9,#fbe5c7)}
+.auth-locked #authGate{display:flex}
+.password-locked .top,.password-locked .wrap,.password-locked .foot{display:none!important}
+#passwordGate{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#fff7e9,#fbe5c7)}
+.password-locked #passwordGate{display:flex}
+.auth-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 14px 40px #8b4b1420}
+.auth-card h1{margin:0 0 5px;color:#a94706}.auth-card .field{margin-top:15px}
+.auth-error{color:#b42318;background:#fff0f0;border-radius:8px;padding:9px;font-size:13px;margin-top:12px}
+.auth-status{font-size:12px;color:var(--muted);margin-top:10px}
 </style></head>
-<body>
+<body class="auth-locked">
+<div id="authGate">
+ <div class="auth-card">
+  <div class="brand" style="color:#a94706">SB 360 <small style="color:#b56a28">TEAM & TASK MANAGEMENT</small></div>
+  <h1 style="margin-top:24px">Welcome back</h1>
+  <div class="muted">अपने Team Workspace में Login करें।</div>
+  <form id="loginForm">
+   <div class="field"><label>Login ID / Email</label><input id="loginEmail" type="text" autocomplete="username" required placeholder="BRAJESH123 or admin email"></div>
+   <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+   <button id="loginBtn" class="btn" style="width:100%;margin-top:8px" type="submit">Login</button>
+  </form>
+  <div id="authMessage" aria-live="polite"></div>
+  <div class="auth-status">Secure sign-in powered by Supabase.</div>
+ </div>
+</div>
+<div id="passwordGate"><div class="auth-card"><div class="brand" style="color:#a94706">SB 360 <small style="color:#b56a28">SECURITY SETUP</small></div><h1 style="margin-top:24px">Set a new password</h1><div class="muted">पहली Login पर सुरक्षा के लिए अपना नया Password बनाएँ।</div><form id="firstPasswordForm"><div class="field"><label>New Password</label><input id="firstNewPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label>Confirm New Password</label><input id="firstConfirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button id="saveFirstPasswordBtn" class="btn" style="width:100%;margin-top:8px" type="submit">Save New Password</button></form><div id="passwordMessage" aria-live="polite"></div><button class="btn alt" style="width:100%;margin-top:10px" onclick="sb360Logout()">Logout</button></div></div>
+
 <header class="top"><div class="brand">SB 360 <small>TEAM & TASK MANAGEMENT</small></div><div class="topright"><div id="today"></div><div>Team Workspace</div><button id="installBtn" class="btn alt hidden" style="margin-top:6px" onclick="installApp()">Install App</button></div></header>
 <div class="wrap"><aside class="side" id="nav">
 <button class="nav active" data-page="dashboard">▦ Dashboard</button><button class="nav" data-page="today">☀ Daily Work</button><button class="nav" data-page="tasks">☑ All Tasks</button><button class="nav" data-page="team">♙ Team Members</button><button class="nav" data-page="reports">▥ Performance</button>
@@ -20,9 +47,9 @@
 <div class="grid2"><div class="panel"><h3>Team Completion</h3><div id="teamBars" class="empty">Add team members and assign tasks to see performance.</div></div><div class="panel"><h3>Attention Required</h3><div id="attention" class="empty">No pending alerts.</div></div></div></section>
 <section id="page-today" class="hidden"><div class="head"><div><h1>Daily Work Dashboard</h1><div class="muted">Today's work, pending work and deadlines.</div></div><button class="btn" onclick="taskForm()">＋ Assign Task</button></div><div id="dailyLists"></div></section>
 <section id="page-tasks" class="hidden"><div class="head"><div><h1>All Tasks</h1><div class="muted">Individual and group assignments.</div></div><button class="btn" onclick="taskForm()">＋ Assign Task</button></div><div class="panel"><div class="toolbar"><input id="search" placeholder="Search task or member" oninput="renderTasks()"><select id="filterStatus" onchange="renderTasks()"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>On Hold</option><option>Completed</option></select><select id="filterMember" onchange="renderTasks()"><option value="">All members</option></select></div><div class="tablewrap"><table><thead><tr><th>Task</th><th>Assigned To</th><th>Deadline</th><th>Priority</th><th>Progress</th><th>Status</th><th>Actions</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
-<section id="page-team" class="hidden"><div class="head"><div><h1>Team Members</h1><div class="muted">Manage your single team.</div></div><button class="btn" onclick="memberForm()">＋ Add Member</button></div><div class="notice">This build stores data only in this browser. Login, invitations and secure multi-device team sharing will be connected through Supabase in the next integration phase.</div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Name</th><th>Role</th><th>Assigned</th><th>Completed</th><th>Pending</th><th>Actions</th></tr></thead><tbody id="memberRows"></tbody></table></div></div></section>
+<section id="page-team" class="hidden"><div class="head"><div><h1>Team Members</h1><div class="muted">Manage your single team.</div></div><div class="actions"><button id="addEmployeeAccountBtn" class="btn" onclick="employeeAccountForm()">＋ Create Employee Login</button><button id="addLocalMemberBtn" class="btn alt" onclick="memberForm()">＋ Add Local Member</button></div></div><div class="notice">Employee accounts and team tasks are managed in the shared SB 360 cloud workspace. Employees can view team work; each employee can update only their own assignment.</div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Name</th><th>Role</th><th>Assigned</th><th>Completed</th><th>Pending</th><th>Actions</th></tr></thead><tbody id="memberRows"></tbody></table></div></div></section>
 <section id="page-reports" class="hidden"><div class="head"><div><h1>Performance & Reports</h1><div class="muted">Member-wise completion and workload.</div></div></div><div class="panel"><h3>Employee Performance</h3><div id="reportBars" class="empty">Add members and tasks to generate reports.</div></div><div class="panel"><h3>Task Status Summary</h3><div id="statusSummary"></div></div></section>
-</main></div><div class="foot">SB 360 • Team & Task Manager • Local preview build</div><div id="modalHost"></div>
+</main></div><div class="foot">SB 360 • Team & Task Manager • Cloud Workspace</div><div id="modalHost"></div>
 <script>
 const KEY='sb360_team_v1';let db=load();function load(){try{let x=JSON.parse(localStorage.getItem(KEY));return x&&Array.isArray(x.members)&&Array.isArray(x.tasks)?x:{members:[],tasks:[]}}catch(e){return{members:[],tasks:[]}}}function save(){try{localStorage.setItem(KEY,JSON.stringify(db));renderAll()}catch(e){alert('Browser storage full or unavailable. Please export a backup and free some device storage.')}}const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const today=()=>{let d=new Date(),z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);$('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>showPage(b.dataset.page));function showPage(p){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));renderAll()}
@@ -40,6 +67,31 @@ function importBackup(event){const file=event.target.files?.[0];if(!file)return;
 let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn')?.classList.remove('hidden')});async function installApp(){if(!installPrompt){alert('Chrome menu (⋮) खोलें और Add to Home screen या Install app चुनें।');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn')?.classList.add('hidden')}
 function modal(title,body){$('modalHost').innerHTML='<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>'+title+'</h2><button class="close" onclick="closeModal()">×</button></div>'+body+'</div></div>'}function closeModal(){$('modalHost').innerHTML=''}
 function memberForm(key){let m=db.members.find(x=>x.id===key)||{};modal(key?'Edit Team Member':'Add Team Member','<form id="memberForm"><div class="field"><label>Full Name</label><input name="name" required value="'+esc(m.name||'')+'"></div><div class="field"><label>Email / Contact (optional)</label><input name="email" value="'+esc(m.email||'')+'"></div><div class="field"><label>Role</label><select name="role">'+['Manager','Employee'].map(x=>'<option '+(m.role===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div></form><div class="actions" style="justify-content:flex-end"><button class="btn" onclick="saveMember(\''+(key||'')+'\')">Save Member</button></div>')}
+function employeeAccountForm(){
+ if(window.sb360User?.role!=='admin'){alert('Only Admin can create employee login accounts.');return}
+ modal('Create Employee Login','<form id="employeeAccountForm"><div class="field"><label>Employee Full Name</label><input name="full_name" required maxlength="100" placeholder="Employee name"></div><div class="field"><label>Login ID</label><input name="username" required minlength="4" maxlength="30" pattern="[A-Za-z0-9]+" placeholder="e.g. RITIK123"><div class="hint">Only letters and numbers; this will be the employee login ID.</div></div><div class="field"><label>Temporary Password</label><input name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password"><div class="hint">At least 8 characters. Give it privately to the employee.</div></div><div class="notice">A Supabase login account will be created. Do not reuse a shared permanent password.</div></form><div id="employeeAccountMessage" aria-live="polite"></div><div class="actions" style="justify-content:flex-end"><button type="button" class="btn gray" onclick="closeModal()">Cancel</button><button id="createEmployeeBtn" type="button" class="btn" onclick="createEmployeeAccount()">Create Account</button></div>');
+}
+async function createEmployeeAccount(){
+ const form=$('employeeAccountForm');if(!form.reportValidity())return;
+ if(window.sb360User?.role!=='admin'){alert('Admin permission required.');return}
+ const fd=new FormData(form),payload={full_name:String(fd.get('full_name')).trim(),username:String(fd.get('username')).trim(),password:String(fd.get('password'))};
+ const btn=$('createEmployeeBtn'),msg=$('employeeAccountMessage');btn.disabled=true;btn.textContent='Creating…';msg.innerHTML='';
+ try{
+  const {data,error}=await sb360Client.functions.invoke('create-employee',{body:payload});
+  if(error)throw new Error(error.message||'Function request failed');
+  if(!data?.success)throw new Error(data?.error||'Employee account could not be created');
+  const employee=data.employee;
+  const exists=db.members.some(m=>(m.loginId||'').toLowerCase()===employee.username.toLowerCase());
+  if(!exists){db.members.push({id:'cloud-'+employee.id,name:employee.full_name,role:'Employee',email:'',loginId:employee.username});save()}
+  msg.innerHTML='<div class="notice" style="background:#e7f7ef;color:#126b49">Account created successfully.<br><b>Name:</b> '+esc(employee.full_name)+'<br><b>Login ID:</b> '+esc(employee.username)+'<br><b>Temporary password:</b> Not shown again — record it securely now.</div>';
+  btn.textContent='Created';btn.disabled=true;
+  form.querySelectorAll('input').forEach(i=>i.value='');
+  renderTeam();
+ }catch(err){
+  msg.innerHTML='<div class="auth-error">'+esc(err.message||'Could not create employee')+'</div>';
+  btn.disabled=false;btn.textContent='Create Account';
+ }
+}
 function saveMember(key){let f=new FormData($('memberForm')),d=Object.fromEntries(f);if(!d.name.trim())return;d.id=key||uid();let i=db.members.findIndex(x=>x.id===d.id);if(i<0)db.members.push(d);else db.members[i]=d;closeModal();save()}
 function deleteMember(key){if(!confirm('Remove this member? Their assigned tasks will remain but show unassigned.'))return;db.members=db.members.filter(m=>m.id!==key);db.tasks.forEach(t=>t.memberIds=membersFor(t).filter(id=>id!==key));save()}
 function taskForm(key){let t=db.tasks.find(x=>x.id===key)||{};let selected=membersFor(t);let picker=db.members.length?'<div class="member-picker">'+db.members.map(m=>'<label class="member-option"><input type="checkbox" name="memberIds" value="'+m.id+'" '+(selected.includes(m.id)?'checked':'')+'><span><b>'+esc(m.name)+'</b><small>'+esc(m.role)+(m.email?' • '+esc(m.email):'')+'</small></span></label>').join('')+'</div>':'<div class="notice">अभी टीम में कोई सदस्य नहीं है। पहले Team Members में जाकर सदस्य जोड़ें। <button type="button" class="btn alt" onclick="closeModal();showPage(\'team\');memberForm()">＋ Add Member</button></div>';modal(key?'Edit Task':'Assign New Task','<form id="taskForm"><div class="field"><label>Task Title</label><input name="title" required value="'+esc(t.title||'')+'" placeholder="Enter task"></div><div class="field"><label>Description / Instructions</label><textarea name="description">'+esc(t.description||'')+'</textarea></div><div class="field"><label>Assign To — Your Team Members</label>'+picker+'<div class="hint">एक या एक से अधिक टीम सदस्यों के नाम के सामने टिक करें।</div></div><div class="formgrid"><div class="field"><label>Start Date</label><input type="date" name="start" value="'+(t.start||today())+'"></div><div class="field"><label>Deadline</label><input type="date" name="due" value="'+(t.due||'')+'"></div><div class="field"><label>Priority</label><select name="priority">'+['Low','Medium','High'].map(x=>'<option '+(t.priority===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="field"><label>Status</label><select name="status">'+['Pending','In Progress','On Hold','Completed'].map(x=>'<option '+(statusOf(t)===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="field"><label>Progress % (0–100)</label><input type="number" min="0" max="100" name="progress" value="'+(t.progress??0)+'"></div></div></form><div class="actions" style="justify-content:flex-end"><button type="button" class="btn gray" onclick="closeModal()">Cancel</button><button type="button" class="btn" onclick="saveTask(\''+(key||'')+'\')">Save Task</button></div>')}
@@ -48,4 +100,237 @@ function updateTask(key){let t=db.tasks.find(x=>x.id===key);if(!t)return;modal('
 function saveProgress(key){let t=db.tasks.find(x=>x.id===key),s=$('upStatus').value,p=Number($('upProgress').value),note=$('upNote').value;if(s==='Completed')p=100;else if(s==='Pending')p=0;else p=Math.min(99,Math.max(0,p));t.status=s;t.progress=p;t.history=t.history||[];t.history.push({at:new Date().toISOString(),status:s,progress:p,note});closeModal();save()}
 function deleteTask(key){if(confirm('Delete this task permanently?')){db.tasks=db.tasks.filter(t=>t.id!==key);save()}}
 renderAll();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* SB 360 Supabase client: publishable key only; database access is controlled by RLS. */
+const SB360_SUPABASE_URL = 'https://ypndwswsvttgdfjngfsi.supabase.co';
+const SB360_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Q8yf64AFedVqakjAFq42CQ_JIeC_sUj';
+let sb360Client = null;
+function authMessage(message, error=false){
+ const el=document.getElementById('authMessage');
+ if(el) el.innerHTML=message?'<div class="'+(error?'auth-error':'auth-status')+'">'+esc(message)+'</div>':'';
+}
+function lockApp(locked){document.body.classList.toggle('auth-locked',locked);if(locked)document.body.classList.remove('password-locked')}
+async function startSB360Auth(){
+ lockApp(true);
+ if(!window.supabase || !window.supabase.createClient){
+  authMessage('Login service load नहीं हो पाई। Internet connection जाँचकर page refresh करें।',true);return;
+ }
+ sb360Client=window.supabase.createClient(SB360_SUPABASE_URL,SB360_SUPABASE_PUBLISHABLE_KEY);
+ const {data:{session},error}=await sb360Client.auth.getSession();
+ if(error){authMessage('Session जाँचने में समस्या: '+error.message,true);return}
+ if(session) await acceptSB360Session(session);
+ document.getElementById('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=document.getElementById('loginBtn');btn.disabled=true;btn.textContent='Logging in…';authMessage('');
+  const loginId=document.getElementById('loginEmail').value.trim();
+  const email=loginId.includes('@')?loginId:loginId.toLowerCase()+'@users.sb360.invalid';
+  const password=document.getElementById('loginPassword').value;
+  const {data,error}=await sb360Client.auth.signInWithPassword({email,password});
+  btn.disabled=false;btn.textContent='Login';
+  if(error){authMessage('Login नहीं हुआ: '+error.message,true);return}
+  await acceptSB360Session(data.session);
+ });
+ sb360Client.auth.onAuthStateChange(async(event,session)=>{
+  if(event==='SIGNED_OUT'){lockApp(true);authMessage('आप Logout हो गए हैं।')}
+  // Login form calls acceptSB360Session after signInWithPassword; avoid handling SIGNED_IN twice.
+ });
+}
+async function acceptSB360Session(session){
+ lockApp(true);authMessage('आपका Account verify किया जा रहा है…');
+ const {data:profile,error}=await sb360Client.from('profiles').select('id,full_name,email,role,username,must_change_password').eq('id',session.user.id).single();
+ if(error||!profile){
+  await sb360Client.auth.signOut();
+  authMessage('Profile नहीं मिला। Supabase Auth trigger और profiles table जाँचें। '+(error?.message||''),true);return;
+ }
+ window.sb360User={...profile,email:profile.email||session.user.email};
+ if(profile.must_change_password===true){document.body.classList.remove('auth-locked');document.body.classList.add('password-locked');setupFirstPasswordForm();return}
+ document.body.classList.remove('password-locked');
+ document.getElementById('authMessage').textContent='';
+ const header=document.querySelector('.topright');
+ if(header){
+  let badge=document.getElementById('signedInBadge');
+  if(!badge){badge=document.createElement('div');badge.id='signedInBadge';header.prepend(badge)}
+  badge.innerHTML='<div style="font-weight:700">'+esc(window.sb360User.full_name||window.sb360User.email)+'</div><div>'+esc(window.sb360User.role)+'</div><button class="btn alt" style="margin-top:5px" onclick="sb360Logout()">Logout</button>';
+ }
+ const createBtn=document.getElementById('addEmployeeAccountBtn');
+ if(createBtn)createBtn.classList.toggle('hidden',window.sb360User.role!=='admin');
+ const loginField=document.getElementById('loginEmail');
+ if(loginField)loginField.placeholder='Login ID or admin email';
+ lockApp(false);
+}
+function passwordMessage(message,error=false){const el=document.getElementById('passwordMessage');if(el)el.innerHTML=message?'<div class="'+(error?'auth-error':'notice')+'">'+esc(message)+'</div>':''}
+function setupFirstPasswordForm(){
+ const form=document.getElementById('firstPasswordForm');if(!form||form.dataset.ready)return;form.dataset.ready='1';
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const p=document.getElementById('firstNewPassword').value,c=document.getElementById('firstConfirmPassword').value;
+  if(p.length<8){passwordMessage('Password कम से कम 8 characters का होना चाहिए।',true);return}
+  if(p!==c){passwordMessage('दोनों Password एक जैसे नहीं हैं।',true);return}
+  const btn=document.getElementById('saveFirstPasswordBtn');btn.disabled=true;btn.textContent='Saving…';passwordMessage('');
+  try{
+   const {error}=await sb360Client.auth.updateUser({password:p});if(error)throw error;
+   const {data,error:fnError}=await sb360Client.functions.invoke('change-own-password',{body:{passwordChanged:true}});
+   if(fnError||!data?.success)throw new Error(fnError?.message||data?.error||'Password status could not be saved. Please retry.');
+   window.sb360User.must_change_password=false;document.body.classList.remove('password-locked');
+   document.getElementById('firstPasswordForm').reset();lockApp(false);
+   const header=document.querySelector('.topright');if(header){let badge=document.getElementById('signedInBadge');if(!badge){badge=document.createElement('div');badge.id='signedInBadge';header.prepend(badge)}badge.innerHTML='<div style="font-weight:700">'+esc(window.sb360User.full_name||window.sb360User.email)+'</div><div>'+esc(window.sb360User.role)+'</div><button class="btn alt" style="margin-top:5px" onclick="sb360Logout()">Logout</button>'}
+   const createBtn=document.getElementById('addEmployeeAccountBtn');if(createBtn)createBtn.classList.toggle('hidden',window.sb360User.role!=='admin');
+   authMessage('');
+  }catch(err){passwordMessage(err.message||'Password save नहीं हुआ।',true);btn.disabled=false;btn.textContent='Save New Password'}
+ });
+}
+async function sb360Logout(){
+ if(!sb360Client)return;
+ const {error}=await sb360Client.auth.signOut();
+ if(error)alert('Logout error: '+error.message);
+}
+startSB360Auth().catch(e=>authMessage('Login initialize error: '+e.message,true));
+</script>
+
+<script>
+/* SB 360 cloud workspace adapter. Local browser data is preserved; cloud data is held in memory. */
+let sb360CloudMode=false, sb360CloudBusy=false, sb360Snapshot=null;
+const sb360Uuid=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(id||''));
+function save(){ if(sb360CloudMode){renderAll();return;} try{localStorage.setItem(KEY,JSON.stringify(db));renderAll()}catch(e){alert('Browser storage full or unavailable. Please export a backup.')} }
+function sb360CanManage(){return ['admin','manager'].includes(window.sb360User?.role)}
+function sb360MapSnapshot(s){
+ const profiles=Array.isArray(s.profiles)?s.profiles:[];
+ const tasks=Array.isArray(s.tasks)?s.tasks:[];
+ const members=profiles.map(p=>({id:p.id,name:p.full_name||p.username||'Team Member',email:p.email||'',role:p.role==='admin'?'Admin':p.role==='manager'?'Manager':'Employee',loginId:p.username||''}));
+ const mapped=tasks.map(t=>{
+  const assignments=(t.assignments||[]).map(a=>({...a,memberName:profiles.find(p=>p.id===a.user_id)?.full_name||'Team Member'}));
+  const avg=assignments.length?Math.round(assignments.reduce((n,a)=>n+Number(a.progress_percent||0),0)/assignments.length):0;
+  const completed=assignments.length>0&&assignments.every(a=>a.status==='Completed');
+  const statuses=assignments.map(a=>a.status);
+  const status=completed?'Completed':statuses.includes('In Progress')?'In Progress':statuses.includes('On Hold')?'On Hold':'Pending';
+  const updates=(t.updates||[]).map(u=>({at:u.created_at,status:u.new_status||'',progress:u.new_progress??0,note:u.comment||'Progress updated',author_id:u.author_id,assignment_id:u.assignment_id}));
+  return {id:t.id,title:t.title,description:t.description||'',memberIds:assignments.map(a=>a.user_id),assignments,start:t.start_date||'',due:t.deadline||'',priority:t.priority||'Low',status,progress:completed?100:avg,createdAt:t.created_at,history:updates,cloud:true};
+ });
+ db={members,tasks:mapped};
+}
+async function sb360LoadCloudWorkspace(){
+ if(!sb360Client||!window.sb360User)return;
+ sb360CloudBusy=true;
+ try{
+  const {data,error}=await sb360Client.rpc('sb360_workspace_snapshot');
+  if(error)throw error;
+  if(!data||!Array.isArray(data.profiles)||!Array.isArray(data.tasks))throw new Error('Cloud workspace response format is invalid');
+  sb360Snapshot=data;sb360MapSnapshot(data);sb360CloudMode=true;renderAll();
+  const note=document.getElementById('cloudSyncNote');
+  if(note)note.textContent='Cloud connected • '+db.members.length+' members • '+db.tasks.length+' tasks • Synced '+new Date().toLocaleTimeString();
+  return true;
+ }catch(e){
+  sb360CloudMode=false;
+  const note=document.getElementById('cloudSyncNote');
+  if(note)note.textContent='Cloud sync error: '+(e.message||'Unable to load workspace');
+  console.error('SB360 cloud load:',e);
+  return false;
+ }finally{sb360CloudBusy=false}
+}
+async function acceptSB360Session(session){
+ lockApp(true);authMessage('आपका Account verify किया जा रहा है…');
+ const {data:profile,error}=await sb360Client.from('profiles').select('id,full_name,email,role,username,must_change_password').eq('id',session.user.id).single();
+ if(error||!profile){await sb360Client.auth.signOut();authMessage('Profile नहीं मिला। '+(error?.message||''),true);return}
+ window.sb360User={...profile,email:profile.email||session.user.email};
+ if(profile.must_change_password===true){document.body.classList.remove('auth-locked');document.body.classList.add('password-locked');setupFirstPasswordForm();return}
+ document.body.classList.remove('password-locked');$('authMessage').textContent='';
+ const header=document.querySelector('.topright');
+ if(header){let badge=$('signedInBadge');if(!badge){badge=document.createElement('div');badge.id='signedInBadge';header.prepend(badge)}badge.innerHTML='<div style="font-weight:700">'+esc(profile.full_name||profile.email)+'</div><div>'+esc(profile.role)+'</div><button class="btn alt" style="margin-top:5px" onclick="sb360Logout()">Logout</button><div id="cloudSyncNote" class="hint">Connecting cloud…</div>'}
+ $('addEmployeeAccountBtn').classList.toggle('hidden',profile.role!=='admin');
+ document.querySelectorAll('.nav').forEach(b=>{if(b.dataset.page==='team')b.classList.toggle('hidden',profile.role==='employee');});
+ document.querySelectorAll('button[onclick="taskForm()"]').forEach(b=>b.classList.toggle('hidden',!sb360CanManage()));
+ const localMemberBtn=$('addLocalMemberBtn');if(localMemberBtn)localMemberBtn.classList.add('hidden');
+ const loaded=await sb360LoadCloudWorkspace();
+ if(!loaded){lockApp(true);authMessage('Cloud workspace connect नहीं हुआ। Internet/SQL permissions जाँचें और Refresh करें।',true);return}
+ lockApp(false);
+}
+// Refresh shared team data while signed in; safe polling fallback until Realtime is enabled.
+if(!window.sb360CloudRefreshTimer){
+ window.sb360CloudRefreshTimer=setInterval(()=>{if(document.visibilityState==='visible'&&window.sb360User&&sb360Client&&!sb360CloudBusy)sb360LoadCloudWorkspace()},30000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&window.sb360User&&sb360Client&&!sb360CloudBusy)sb360LoadCloudWorkspace()});
+}
+function renderTasks(){
+ const q=($('search')?.value||'').toLowerCase(),fs=$('filterStatus')?.value||'',fm=$('filterMember')?.value||'';
+ if($('filterMember'))$('filterMember').innerHTML='<option value="">All members</option>'+db.members.map(m=>'<option value="'+m.id+'" '+(fm===m.id?'selected':'')+'>'+esc(m.name)+'</option>').join('');
+ const rows=db.tasks.filter(t=>(!fs||statusOf(t)===fs)&&(!fm||membersFor(t).includes(fm))&&(t.title+' '+assignedNames(t)).toLowerCase().includes(q)).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+ $('taskRows').innerHTML=rows.length?rows.map(t=>{
+  const actions=sb360CanManage()?'<button class="btn alt" onclick="updateTask(\''+t.id+'\')">Progress</button><button class="btn gray" onclick="taskForm(\''+t.id+'\')">Edit</button><button class="btn danger" onclick="deleteTask(\''+t.id+'\')">Delete</button>':'<button class="btn alt" onclick="updateTask(\''+t.id+'\')">Update My Progress</button>';
+  const detail=(t.assignments||[]).map(a=>'<div class="hint">'+esc(a.memberName)+': '+esc(a.status)+' · '+a.progress_percent+'%</div>').join('');
+  return '<tr id="task-row-'+t.id+'"><td><b>'+esc(t.title)+'</b><div class="hint">'+esc(t.description||'')+'</div>'+detail+'</td><td>'+esc(assignedNames(t))+'</td><td>'+esc(t.due||'—')+(overdue(t)?'<div class="badge red">'+lateDays(t)+' days late</div>':'')+'</td><td><span class="badge '+(t.priority==='High'?'red':t.priority==='Medium'?'amber':'')+'">'+esc(t.priority||'Low')+'</span></td><td><div>'+pctOf(t)+'%</div><div class="progress"><i style="width:'+pctOf(t)+'%"></i></div></td><td><span class="badge '+(statusOf(t)==='Completed'?'green':overdue(t)?'red':statusOf(t)==='On Hold'?'amber':'')+'">'+esc(statusOf(t))+'</span></td><td><div class="actions">'+actions+'</div></td></tr>'
+ }).join(''):'<tr><td colspan="7" class="empty">No cloud tasks assigned yet.</td></tr>';
+}
+function renderTeam(){
+ $('memberRows').innerHTML=db.members.length?db.members.map(m=>{let a=tasksFor(m);return '<tr><td><b>'+esc(m.name)+'</b><div class="hint">'+esc(m.loginId||m.email||'')+'</div></td><td>'+esc(m.role)+'</td><td>'+a.length+'</td><td>'+a.filter(t=>(t.assignments||[]).some(x=>x.user_id===m.id&&x.status==='Completed')).length+'</td><td>'+a.filter(t=>(t.assignments||[]).some(x=>x.user_id===m.id&&x.status!=='Completed')).length+'</td><td>'+(sb360CanManage()?'<span class="hint">Cloud account</span>':'')+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No cloud team members.</td></tr>';
+}
+function taskForm(key){
+ if(!sb360CanManage()){alert('Only Admin or Manager can assign tasks.');return}
+ const t=db.tasks.find(x=>x.id===key)||{},selected=membersFor(t);
+ const cloudMembers=db.members.filter(m=>sb360Uuid(m.id));
+ const picker=cloudMembers.length?'<div class="member-picker">'+cloudMembers.map(m=>'<label class="member-option"><input type="checkbox" name="memberIds" value="'+m.id+'" '+(selected.includes(m.id)?'checked':'')+'><span><b>'+esc(m.name)+'</b><small>'+esc(m.role)+'</small></span></label>').join('')+'</div>':'<div class="notice">Cloud team में अभी कोई employee profile नहीं है। पहले Create Employee Login करें।';
+ modal(key?'Edit Cloud Task':'Assign Cloud Task','<form id="taskForm"><div class="field"><label>Task Title</label><input name="title" required value="'+esc(t.title||'')+'"></div><div class="field"><label>Description / Instructions</label><textarea name="description">'+esc(t.description||'')+'</textarea></div><div class="field"><label>Assign To</label>'+picker+'</div><div class="formgrid"><div class="field"><label>Start Date</label><input type="date" name="start" value="'+(t.start||today())+'"></div><div class="field"><label>Deadline</label><input type="date" name="due" value="'+(t.due||'')+'"></div><div class="field"><label>Priority</label><select name="priority">'+['Low','Medium','High'].map(x=>'<option '+((t.priority||'Medium')===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div></div></form><div class="actions" style="justify-content:flex-end"><button class="btn gray" onclick="closeModal()">Cancel</button><button class="btn" onclick="saveTaskCloud(\''+(key||'')+'\')">Save to Cloud</button></div>');
+}
+async function saveTaskCloud(key){
+ const form=$('taskForm');if(!form.reportValidity())return;
+ const fd=new FormData(form),ids=Array.from(form.querySelectorAll('input[name=memberIds]:checked')).map(x=>x.value);
+ const old=db.tasks.find(t=>t.id===key);
+ try{
+  const {data,error}=await sb360Client.rpc('sb360_save_task',{p_task_id:key||null,p_title:String(fd.get('title')).trim(),p_description:fd.get('description')||null,p_priority:fd.get('priority'),p_start_date:fd.get('start')||null,p_deadline:fd.get('due')||null,p_assignee_ids:ids});
+  if(error)throw error;
+  closeModal();await sb360LoadCloudWorkspace();
+ }catch(e){alert('Task cloud में save नहीं हुआ: '+(e.message||'Unknown error'))}
+}
+function updateTask(key){
+ const t=db.tasks.find(x=>x.id===key);if(!t)return;
+ let available=(t.assignments||[]).filter(a=>sb360CanManage()||a.user_id===window.sb360User?.id);
+ if(!available.length){alert('आपके लिए इस Task में assignment नहीं मिला।');return}
+ const options=available.map(a=>'<option value="'+a.id+'">'+esc(a.memberName)+' — '+esc(a.status)+' ('+a.progress_percent+'%)</option>').join('');
+ const first=available[0];
+ modal('Update Task Progress','<div class="field"><label>Team Member Assignment</label><select id="cloudAssignment">'+options+'</select></div><div class="field"><label>Status</label><select id="upStatus">'+['Pending','In Progress','On Hold','Completed'].map(x=>'<option '+(first.status===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="field"><label>Progress %</label><input id="upProgress" type="number" min="0" max="100" value="'+first.progress_percent+'"></div><div class="field"><label>Comment / Work Update</label><textarea id="upNote" placeholder="What work is completed?"></textarea></div><div class="actions" style="justify-content:flex-end"><button class="btn" onclick="saveProgressCloud(\''+key+'\')">Save Update</button></div><div class="hint" style="margin-top:10px">Task updates are recorded in cloud history.</div>');
+ $('cloudAssignment').addEventListener('change',()=>{const a=available.find(x=>x.id===$('cloudAssignment').value);if(a){$('upStatus').value=a.status;$('upProgress').value=a.progress_percent}});
+}
+async function saveProgressCloud(key){
+ const aid=$('cloudAssignment').value,s=$('upStatus').value,p=Number($('upProgress').value),comment=$('upNote').value;
+ try{const {error}=await sb360Client.rpc('sb360_update_assignment',{p_assignment_id:aid,p_status:s,p_progress:p,p_comment:comment||null});if(error)throw error;closeModal();await sb360LoadCloudWorkspace()}catch(e){alert('Progress save नहीं हुई: '+(e.message||'Unknown error'))}
+}
+async function deleteTask(key){
+ if(!sb360CanManage()||!confirm('क्या आप यह Cloud Task स्थायी रूप से हटाना चाहते हैं?'))return;
+ const {error}=await sb360Client.from('tasks').delete().eq('id',key);
+ if(error){alert('Task delete नहीं हुआ: '+error.message);return}
+ await sb360LoadCloudWorkspace();
+}
+async function saveTask(){alert('Cloud tasks के लिए Assign Task form का Save to Cloud उपयोग करें।')}
+async function saveProgress(){alert('Cloud task progress के लिए Update My Progress उपयोग करें।')}
+function renderDaily(){
+ const mine=db.tasks.map(t=>({...t,assignments:(t.assignments||[]).filter(a=>sb360CanManage()||a.user_id===window.sb360User?.id)}));
+ const groups=[['Due Today',t=>t.due===today()&&statusOf(t)!=='Completed'],['Overdue',overdue],['Pending',t=>statusOf(t)==='Pending'&&!overdue(t)],['In Progress',t=>statusOf(t)==='In Progress']];
+ $('dailyLists').innerHTML=groups.map(([name,fn])=>{const a=mine.filter(fn);return '<div class="panel"><h3>'+name+' <span class="badge">'+a.length+'</span></h3>'+(a.length?a.map(t=>'<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>'+esc(t.title)+'</b><div class="hint">'+esc(assignedNames(t))+' • '+esc(t.due||'No deadline')+' • '+pctOf(t)+'%</div><button class="btn alt" style="margin-top:5px" onclick="updateTask(\''+t.id+'\')">Update Progress</button></div>').join(''):'<div class="hint">Nothing here.</div>')+'</div>'}).join('');
+}
+function renderDashboard(){
+ const ts=db.tasks,done=ts.filter(t=>statusOf(t)==='Completed').length,avg=ts.length?Math.round(ts.reduce((s,t)=>s+pctOf(t),0)/ts.length):0;
+ $('mTeam').textContent=db.members.length;$('mTotal').textContent=ts.length;$('mDone').textContent=done;$('mLate').textContent=ts.filter(overdue).length;$('mProgress').textContent=ts.filter(t=>statusOf(t)==='In Progress').length;$('mPending').textContent=ts.filter(t=>statusOf(t)==='Pending').length;$('mPercent').textContent=avg+'%';$('mDue').textContent=ts.filter(t=>t.due===today()&&statusOf(t)!=='Completed').length;
+ $('teamBars').innerHTML=db.members.map(m=>{let a=tasksFor(m),p=a.length?Math.round(a.reduce((s,t)=>s+(t.assignments?.find(x=>x.user_id===m.id)?.progress_percent||0),0)/a.length):0;return '<div class="barrow"><b>'+esc(m.name)+'</b><div class="bar"><i style="width:'+p+'%"></i></div><span>'+p+'%</span></div>'}).join('')||'No team data';
+ const alerts=ts.filter(t=>overdue(t)||statusOf(t)==='On Hold'||statusOf(t)==='Pending').slice(0,8);
+ $('attention').innerHTML=alerts.map(t=>'<div role="button" tabindex="0" data-task-id="'+esc(t.id)+'" class="dashboard-task-link" style="padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px" title="Open task"><b>'+esc(t.title)+'</b><div class="hint">'+esc(assignedNames(t))+' • '+esc(statusOf(t))+' · Open task ↗</div></div>').join('')||'No pending alerts.';
+ document.querySelectorAll('.dashboard-task-link').forEach(el=>{const open=()=>openTaskFromDashboard(el.dataset.taskId);el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}})});
+}
+function openTaskFromDashboard(id){
+ showPage('tasks');
+ const row=document.getElementById('task-row-'+id);
+ if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.style.outline='2px solid #d97706';row.style.outlineOffset='3px';}
+}
+async function createEmployeeAccount(){
+ const form=$('employeeAccountForm');if(!form.reportValidity())return;
+ const fd=new FormData(form),payload={full_name:String(fd.get('full_name')).trim(),username:String(fd.get('username')).trim(),password:String(fd.get('password'))},btn=$('createEmployeeBtn'),msg=$('employeeAccountMessage');
+ btn.disabled=true;btn.textContent='Creating…';
+ try{const {data,error}=await sb360Client.functions.invoke('create-employee',{body:payload});if(error)throw error;if(!data?.success)throw new Error(data?.error||'Account creation failed');msg.innerHTML='<div class="notice">Account created: <b>'+esc(data.employee.full_name)+'</b> · Login ID: <b>'+esc(data.employee.username)+'</b>. Temporary password is not shown again; record it securely.</div>';btn.textContent='Created';await sb360LoadCloudWorkspace()}catch(e){msg.innerHTML='<div class="auth-error">'+esc(e.message||'Create failed')+'</div>';btn.disabled=false;btn.textContent='Create Account'}
+}
+function setupFirstPasswordForm(){
+ const form=$('firstPasswordForm');if(!form||form.dataset.cloudReady)return;form.dataset.cloudReady='1';
+ form.addEventListener('submit',async e=>{e.preventDefault();const p=$('firstNewPassword').value,c=$('firstConfirmPassword').value;if(p.length<8||p!==c){passwordMessage(p.length<8?'Password कम से कम 8 characters का होना चाहिए।':'दोनों Password एक जैसे नहीं हैं।',true);return}
+ const btn=$('saveFirstPasswordBtn');btn.disabled=true;btn.textContent='Saving…';
+ try{const {error}=await sb360Client.auth.updateUser({password:p});if(error)throw error;const {data,error:fnError}=await sb360Client.functions.invoke('change-own-password',{body:{passwordChanged:true}});if(fnError||!data?.success)throw new Error(fnError?.message||data?.error||'Password status update failed');window.sb360User.must_change_password=false;document.body.classList.remove('password-locked');form.reset();await sb360LoadCloudWorkspace();lockApp(false);const header=document.querySelector('.topright');if(header){let badge=$('signedInBadge');if(!badge){badge=document.createElement('div');badge.id='signedInBadge';header.prepend(badge)}badge.innerHTML='<div style="font-weight:700">'+esc(window.sb360User.full_name)+'</div><div>'+esc(window.sb360User.role)+'</div><button class="btn alt" onclick="sb360Logout()">Logout</button><div id="cloudSyncNote" class="hint">Cloud connected</div>'} $('addEmployeeAccountBtn').classList.toggle('hidden',window.sb360User.role!=='admin');}catch(err){passwordMessage(err.message,true);btn.disabled=false;btn.textContent='Save New Password'}});
+}
+</script>
+
+</body></html>
