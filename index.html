@@ -218,13 +218,14 @@ async function sb360LoadCloudWorkspace(){
   if(!data||!Array.isArray(data.profiles)||!Array.isArray(data.tasks))throw new Error('Cloud workspace response format is invalid');
   sb360Snapshot=data;sb360MapSnapshot(data);sb360CloudMode=true;renderAll();
   const note=document.getElementById('cloudSyncNote');
-  if(note)note.textContent='Cloud connected • '+db.members.length+' members • '+db.tasks.length+' tasks';
+  if(note)note.textContent='Cloud connected • '+db.members.length+' members • '+db.tasks.length+' tasks • Synced '+new Date().toLocaleTimeString();
+  return true;
  }catch(e){
   sb360CloudMode=false;
   const note=document.getElementById('cloudSyncNote');
   if(note)note.textContent='Cloud sync error: '+(e.message||'Unable to load workspace');
   console.error('SB360 cloud load:',e);
-  alert('Cloud workspace load नहीं हुआ: '+(e.message||'Unknown error')+'. SQL migration और RLS जाँचें।');
+  return false;
  }finally{sb360CloudBusy=false}
 }
 async function acceptSB360Session(session){
@@ -240,8 +241,14 @@ async function acceptSB360Session(session){
  document.querySelectorAll('.nav').forEach(b=>{if(b.dataset.page==='team')b.classList.toggle('hidden',profile.role==='employee');});
  document.querySelectorAll('button[onclick="taskForm()"]').forEach(b=>b.classList.toggle('hidden',!sb360CanManage()));
  const localMemberBtn=$('addLocalMemberBtn');if(localMemberBtn)localMemberBtn.classList.add('hidden');
- await sb360LoadCloudWorkspace();
+ const loaded=await sb360LoadCloudWorkspace();
+ if(!loaded){lockApp(true);authMessage('Cloud workspace connect नहीं हुआ। Internet/SQL permissions जाँचें और Refresh करें।',true);return}
  lockApp(false);
+}
+// Refresh shared team data while signed in; safe polling fallback until Realtime is enabled.
+if(!window.sb360CloudRefreshTimer){
+ window.sb360CloudRefreshTimer=setInterval(()=>{if(document.visibilityState==='visible'&&window.sb360User&&sb360Client&&!sb360CloudBusy)sb360LoadCloudWorkspace()},30000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&window.sb360User&&sb360Client&&!sb360CloudBusy)sb360LoadCloudWorkspace()});
 }
 function renderTasks(){
  const q=($('search')?.value||'').toLowerCase(),fs=$('filterStatus')?.value||'',fm=$('filterMember')?.value||'';
