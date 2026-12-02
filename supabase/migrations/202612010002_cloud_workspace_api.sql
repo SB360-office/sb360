@@ -122,7 +122,7 @@ begin
         where task_id=v_task_id and user_id=v_assignee
       ) then
         insert into public.task_assignments(task_id,user_id,status,progress_percent)
-        values(v_task_id,v_assignee,'Pending',0);
+        values(v_task_id,v_assignee,'pending',0);
       end if;
     end loop;
   end if;
@@ -145,23 +145,25 @@ declare
   v_uid uuid := auth.uid();
   v_old public.task_assignments%rowtype;
   v_new_progress integer;
+  v_status text;
 begin
   if v_uid is null then raise exception 'Authentication required'; end if;
-  if p_status not in ('Pending','In Progress','On Hold','Completed') then raise exception 'Invalid status'; end if;
+  v_status := case lower(replace(trim(p_status),' ','_')) when 'pending' then 'pending' when 'in_progress' then 'in_progress' when 'on_hold' then 'on_hold' when 'completed' then 'completed' else null end;
+  if v_status is null then raise exception 'Invalid status'; end if;
   if p_progress < 0 or p_progress > 100 then raise exception 'Progress must be 0 to 100'; end if;
 
   select * into v_old from public.task_assignments where id=p_assignment_id;
   if not found then raise exception 'Assignment not found'; end if;
   if v_old.user_id <> v_uid and not public.is_manager() then raise exception 'Not allowed to update this assignment'; end if;
 
-  v_new_progress := case when p_status='Completed' then 100 when p_status='Pending' then 0 else least(99,p_progress) end;
+  v_new_progress := case when v_status='completed' then 100 when v_status='pending' then 0 else least(99,p_progress) end;
   update public.task_assignments
-  set status=p_status, progress_percent=v_new_progress, updated_at=now()
+  set status=v_status, progress_percent=v_new_progress, updated_at=now()
   where id=p_assignment_id;
 
-  if nullif(trim(p_comment),'') is not null or v_old.status <> p_status or v_old.progress_percent <> v_new_progress then
+  if nullif(trim(p_comment),'') is not null or v_old.status <> v_status or v_old.progress_percent <> v_new_progress then
     insert into public.task_updates(task_id,assignment_id,author_id,comment,old_status,new_status,old_progress,new_progress)
-    values(v_old.task_id,v_old.id,v_uid,nullif(trim(p_comment),''),v_old.status,p_status,v_old.progress_percent,v_new_progress);
+    values(v_old.task_id,v_old.id,v_uid,nullif(trim(p_comment),''),v_old.status,v_status,v_old.progress_percent,v_new_progress);
   end if;
 end;
 $$;
