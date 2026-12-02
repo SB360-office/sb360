@@ -199,7 +199,8 @@ function sb360MapSnapshot(s){
  const tasks=Array.isArray(s.tasks)?s.tasks:[];
  const members=profiles.map(p=>({id:p.id,name:p.full_name||p.username||'Team Member',email:p.email||'',role:p.role==='admin'?'Admin':p.role==='manager'?'Manager':'Employee',loginId:p.username||''}));
  const mapped=tasks.map(t=>{
-  const assignments=(t.assignments||[]).map(a=>({...a,memberName:profiles.find(p=>p.id===a.user_id)?.full_name||'Team Member'}));
+  const uiStatus=v=>({'pending':'Pending','in_progress':'In Progress','completed':'Completed','on_hold':'On Hold'}[String(v||'pending').toLowerCase()]||'Pending');
+  const assignments=(t.assignments||[]).map(a=>({...a,status:uiStatus(a.status),memberName:profiles.find(p=>p.id===a.user_id)?.full_name||'Team Member'}));
   const avg=assignments.length?Math.round(assignments.reduce((n,a)=>n+Number(a.progress_percent||0),0)/assignments.length):0;
   const completed=assignments.length>0&&assignments.every(a=>a.status==='Completed');
   const statuses=assignments.map(a=>a.status);
