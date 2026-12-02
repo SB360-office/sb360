@@ -172,10 +172,14 @@ function setupFirstPasswordForm(){
    const {error}=await sb360Client.auth.updateUser({password:p});if(error)throw error;
    const {data,error:fnError}=await sb360Client.functions.invoke('change-own-password',{body:{passwordChanged:true}});
    if(fnError||!data?.success)throw new Error(fnError?.message||data?.error||'Password status could not be saved. Please retry.');
-   window.sb360User.must_change_password=false;document.body.classList.remove('password-locked');
-   document.getElementById('firstPasswordForm').reset();lockApp(false);
-   const header=document.querySelector('.topright');if(header){let badge=document.getElementById('signedInBadge');if(!badge){badge=document.createElement('div');badge.id='signedInBadge';header.prepend(badge)}badge.innerHTML='<div style="font-weight:700">'+esc(window.sb360User.full_name||window.sb360User.email)+'</div><div>'+esc(window.sb360User.role)+'</div><button class="btn alt" style="margin-top:5px" onclick="sb360Logout()">Logout</button>'}
+   window.sb360User.must_change_password=false;
+   const cloudLoaded=await sb360LoadCloudWorkspace();
+   if(!cloudLoaded)throw new Error('Password बदल गया है, लेकिन Cloud Workspace load नहीं हुआ। कृपया page refresh करके दोबारा login करें।');
+   document.getElementById('firstPasswordForm').reset();
+   document.body.classList.remove('password-locked');
+   const header=document.querySelector('.topright');if(header){let badge=document.getElementById('signedInBadge');if(!badge){badge=document.createElement('div');badge.id='signedInBadge';header.prepend(badge)}badge.innerHTML='<div style="font-weight:700">'+esc(window.sb360User.full_name||window.sb360User.email)+'</div><div>'+esc(window.sb360User.role)+'</div><button class="btn alt" style="margin-top:5px" onclick="sb360Logout()">Logout</button><div id="cloudSyncNote" class="hint">Cloud connected</div>'}
    const createBtn=document.getElementById('addEmployeeAccountBtn');if(createBtn)createBtn.classList.toggle('hidden',window.sb360User.role!=='admin');
+   lockApp(false);
    authMessage('');
   }catch(err){passwordMessage(err.message||'Password save नहीं हुआ।',true);btn.disabled=false;btn.textContent='Save New Password'}
  });
